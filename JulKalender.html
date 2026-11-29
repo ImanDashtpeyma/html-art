@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julkalender 2026 – Årskurs 2</title>
+<style>
+  :root {
+    --bg-page: #f3efe6;
+    --card-bg: #ffffff;
+    --ink: #1e2320;
+    --tree-top: #4ba85a;
+    --tree-mid: #388e47;
+    --tree-bot: #2a7036;
+    --trunk: #7d4e2d;
+    --door-front: #eef4ec;
+    --door-hover: #fff9d6;
+    --door-inside: #fffdf6;
+    --accent-red: #d63e34;
+    --gold: #f7c63d;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px 10px 24px 10px;
+    background: var(--bg-page);
+    font-family: "Fredoka", "Nunito", "Comic Sans MS", "Chalkboard SE", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* Minimal Top Music Pill */
+  .music-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 7px 16px;
+    background: #ffffff;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .music-btn {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    background: #ffe5e2;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+  }
+
+  .music-btn:hover {
+    transform: translateY(-1px);
+    background: #ffd1cb;
+  }
+
+  .music-btn.playing {
+    background: #d5f3da;
+  }
+
+  .track-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #265c31;
+    display: none;
+  }
+
+  .track-name.visible {
+    display: inline-block;
+  }
+
+  .next-track-btn {
+    appearance: none;
+    border: 2px solid var(--ink);
+    background: #fff3c4;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .next-track-btn.visible {
+    display: inline-flex;
+  }
+
+  .next-track-btn:hover {
+    background: #ffe68c;
+  }
+
+  /* Main Printable / Smartboard Poster Frame */
+  .poster {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    background: var(--card-bg);
+    border: 4px solid var(--ink);
+    border-radius: 28px;
+    padding: 18px 24px 12px 24px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+    overflow: hidden;
+  }
+
+  /* Decorative SVG Side Borders */
+  .decor-svg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Bubble Title Header */
+  .poster-header {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .bubble-title {
+    margin: 0;
+    line-height: 1.04;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    user-select: none;
+  }
+
+  .bubble-row-1 {
+    display: block;
+    font-size: clamp(25px, 5vw, 47px);
+  }
+
+  .bubble-row-2 {
+    display: block;
+    font-size: clamp(22px, 4.3vw, 40px);
+    margin-top: 2px;
+  }
+
+  .b-char {
+    display: inline-block;
+    -webkit-text-stroke: 2.2px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 2px 2.5px 0 var(--ink);
+  }
+
+  /* Tree Wrapper */
+  .tree-stage {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 730px;
+    margin: 0 auto;
+    padding-top: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Top Golden Star */
+  .star-top {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    z-index: 6;
+    filter: drop-shadow(0 2px 0 var(--ink));
+  }
+
+  /* Triangular Christmas Tree Silhouette + Doors Container */
+  .tree-pine-wrap {
+    position: relative;
+    width: 100%;
+    padding: 26px 14px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree-pine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* 8 Triangular Tiers of Doors */
+  .tiers-stack {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .tier {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+  }
+
+  .tier-1 { max-width: 118px; }
+  .tier-2 { max-width: 232px; }
+  .tier-3 { max-width: 344px; }
+  .tier-4 { max-width: 416px; }
+  .tier-5 { max-width: 492px; }
+  .tier-6 { max-width: 572px; }
+  .tier-7 { max-width: 624px; }
+  .tier-8 { max-width: 676px; }
+
+  /* 3D Door Slot */
+  .door-slot {
+    position: relative;
+    flex: 1;
+    height: 66px;
+    perspective: 900px;
+    border-radius: 12px;
+  }
+
+  /* Inner Activity Box */
+  .door-back {
+    position: absolute;
+    inset: 0;
+    background: var(--door-inside);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.09);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .door-back:hover {
+    background: #fff7df;
+  }
+
+  .back-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent-red);
+    line-height: 1;
+  }
+
+  .back-text {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.16;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  /* Hinged Front Door Leaf */
+  .door-leaf {
+    position: absolute;
+    inset: 0;
+    background: var(--door-front);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.32, 1.32, 0.52, 1), background-color 0.2s ease;
+    cursor: pointer;
+    z-index: 4;
+    padding: 5px 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.14);
+    user-select: none;
+  }
+
+  /* Dashed perforation inside leaf */
+  .door-leaf::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1.5px dashed rgba(30, 35, 32, 0.34);
+    border-left: none;
+    border-radius: 0 9px 9px 0;
+    pointer-events: none;
+  }
+
+  /* Finger pull notch on right edge */
+  .door-leaf::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 18px;
+    background: var(--tree-bot);
+    border: 2px solid var(--ink);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    pointer-events: none;
+  }
+
+  .door-slot:not(.open) .door-leaf:hover {
+    background: var(--door-hover);
+    transform: rotateY(-12deg);
+  }
+
+  .door-slot.open .door-leaf {
+    transform: rotateY(-118deg);
+    background: #dbe6d8;
+    box-shadow: -4px 4px 10px rgba(0,0,0,0.18);
+  }
+
+  .door-number {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    backface-visibility: hidden;
+  }
+
+  .door-slot[data-day="13"] .door-number {
+    color: #c92a2a;
+  }
+
+  /* Quick Close Button on Open Slot */
+  .quick-shut {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: #ffd8d6;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    padding: 0;
+  }
+
+  .door-slot.open .quick-shut {
+    display: flex;
+  }
+
+  /* Bottom Children & Snowy Base Illustration */
+  .bottom-scene {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: -6px;
+  }
+
+  .bottom-scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Smartboard Zoom & Edit Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 24, 20, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 540px;
+    background: #fffdf8;
+    border: 3.5px solid var(--ink);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    animation: modalPop 0.2s ease-out;
+  }
+
+  @keyframes modalPop {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-day-pill {
+    font-size: 22px;
+    font-weight: 800;
+    background: #ffe082;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 4px 16px;
+  }
+
+  .modal-x {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ink);
+    background: #ffd6d3;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .modal-text-view {
+    background: #ffffff;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 18px;
+    font-size: clamp(19px, 3vw, 25px);
+    font-weight: 700;
+    line-height: 1.42;
+    text-align: center;
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .modal-editor {
+    width: 100%;
+    min-height: 115px;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    resize: vertical;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .act-btn {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-edit { background: #e1f2fe; }
+  .btn-save { background: #c8e6c9; display: none; }
+  .btn-default { background: #fff3cd; }
+  .btn-close-door { background: #ffcdd2; }
+
+  @media (max-width: 620px) {
+    .poster {
+      padding: 14px 8px 10px 8px;
+      border-radius: 20px;
+    }
+    .decor-svg-layer {
+      display: none;
+    }
+    .tree-pine-wrap {
+      padding: 20px 6px 14px 6px;
+    }
+    .tiers-stack {
+      gap: 6px;
+    }
+    .tier {
+      gap: 5px;
+    }
+    .door-slot {
+      height: 56px;
+    }
+    .door-number {
+      font-size: 15px;
+    }
+    .back-text {
+      font-size: 9.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Music Control Bar -->
+  <div class="music-bar">
+    <button id="musicBtn" class="music-btn" type="button">
+      <span id="musicEmoji">🎵</span>
+      <span id="musicLabel">Julmusik: Av</span>
+    </button>
+    <span id="trackName" class="track-name">♪ Bjällerklang</span>
+    <button id="nextTrackBtn" class="next-track-btn" type="button">⏭ Nästa låt</button>
+  </div>
+
+  <!-- Main Poster Frame -->
+  <main class="poster">
+    <!-- Hand-Drawn Style Border Decorations -->
+    <svg class="decor-svg-layer" viewBox="0 0 860 1060" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#f7c63d" stroke="#1e2320" stroke-width="2" stroke-linejoin="round">
+        <polygon points="34,26 38,35 48,36 40,42 43,52 34,46 25,52 28,42 20,36 30,35"/>
+        <polygon points="826,26 830,35 840,36 832,42 835,52 826,46 817,52 820,42 812,36 822,35"/>
+        <polygon points="32,260 35,267 43,268 37,273 39,281 32,276 25,281 27,273 21,268 29,267"/>
+        <polygon points="828,240 831,247 839,248 833,253 835,261 828,256 821,261 823,253 817,248 825,247"/>
+        <polygon points="30,660 33,667 41,668 35,673 37,681 30,676 23,681 25,673 19,668 27,667"/>
+        <polygon points="830,640 833,647 841,648 835,653 837,661 830,656 823,661 825,653 819,648 827,647"/>
+      </g>
+
+      <g stroke="#1e2320" stroke-width="2.2" stroke-linecap="round">
+        <path d="M24,140 C24,122 44,122 44,138 L44,175" fill="none" stroke="#d63e34" stroke-width="7"/>
+        <path d="M24,140 C24,122 44,122 44,138 L44,175" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="6 6"/>
+        <path d="M836,360 C836,342 816,342 816,358 L816,395" fill="none" stroke="#d63e34" stroke-width="7"/>
+        <path d="M836,360 C836,342 816,342 816,358 L816,395" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="6 6"/>
+      </g>
+
+      <g transform="translate(18, 360)" fill="#b97844" stroke="#1e2320" stroke-width="2">
+        <circle cx="18" cy="12" r="9"/>
+        <path d="M5,24 L31,24 L28,38 L33,52 L22,52 L18,41 L14,52 L3,52 L8,38 Z"/>
+        <circle cx="15" cy="10" r="1.2" fill="#fff"/>
+        <circle cx="21" cy="10" r="1.2" fill="#fff"/>
+        <circle cx="18" cy="29" r="1.5" fill="#d63e34"/>
+        <circle cx="18" cy="36" r="1.5" fill="#4ba85a"/>
+      </g>
+
+      <g transform="translate(808, 130)" fill="#b97844" stroke="#1e2320" stroke-width="2">
+        <circle cx="18" cy="12" r="9"/>
+        <path d="M5,24 L31,24 L28,38 L33,52 L22,52 L18,41 L14,52 L3,52 L8,38 Z"/>
+        <circle cx="15" cy="10" r="1.2" fill="#fff"/>
+        <circle cx="21" cy="10" r="1.2" fill="#fff"/>
+        <circle cx="18" cy="29" r="1.5" fill="#d63e34"/>
+        <circle cx="18" cy="36" r="1.5" fill="#4ba85a"/>
+      </g>
+
+      <g transform="translate(16, 510)" stroke="#1e2320" stroke-width="2">
+        <path d="M18,20 Q4,8 8,28 Q14,32 18,20 Z" fill="#388e47"/>
+        <path d="M18,20 Q34,10 28,30 Q20,32 18,20 Z" fill="#4ba85a"/>
+        <circle cx="16" cy="22" r="3.5" fill="#d63e34"/>
+        <circle cx="22" cy="23" r="3.5" fill="#d63e34"/>
+      </g>
+
+      <g transform="translate(810, 500)" stroke="#1e2320" stroke-width="2">
+        <path d="M18,20 Q4,8 8,28 Q14,32 18,20 Z" fill="#388e47"/>
+        <path d="M18,20 Q34,10 28,30 Q20,32 18,20 Z" fill="#4ba85a"/>
+        <circle cx="16" cy="22" r="3.5" fill="#d63e34"/>
+        <circle cx="22" cy="23" r="3.5" fill="#d63e34"/>
+      </g>
+
+      <g stroke="#5b9bd5" stroke-width="2.2" stroke-linecap="round">
+        <g transform="translate(150, 145)">
+          <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+          <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/>
+        </g>
+        <g transform="translate(710, 145)">
+          <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+          <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/>
+        </g>
+        <g transform="translate(115, 310)">
+          <line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
+        </g>
+        <g transform="translate(745, 310)">
+          <line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Header Title -->
+    <header class="poster-header">
+      <h1 class="bubble-title" aria-label="JULKALENDER 2026 ÅRSKURS 2">
+        <span class="bubble-row-1" id="titleRow1"></span>
+        <span class="bubble-row-2" id="titleRow2"></span>
+      </h1>
+    </header>
+
+    <!-- Christmas Tree with 24 Doors -->
+    <section class="tree-stage" aria-label="Julgran med 24 luckor">
+      <svg class="star-top" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,3 40,21 60,23 45,37 49,57 32,47 15,57 19,37 4,23 24,21"
+                 fill="#f7c63d" stroke="#1e2320" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="tree-pine-wrap">
+        <svg class="tree-pine-svg" viewBox="0 0 730 650" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ea85c"/>
+              <stop offset="55%" stop-color="#388e47"/>
+              <stop offset="100%" stop-color="#286b34"/>
+            </linearGradient>
+          </defs>
+          <path d="M365,6
+                   L450,95 L425,95
+                   L520,185 L490,185
+                   L585,280 L550,280
+                   L645,380 L608,380
+                   L695,485 L655,485
+                   L724,615
+                   Q550,636 365,636
+                   Q180,636 6,615
+                   L75,485 L35,485
+                   L122,380 L85,380
+                   L180,280 L145,280
+                   L240,185 L210,185
+                   L305,95 L280,95 Z"
+                fill="url(#pineGrad)" stroke="#1e2320" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="tiers-stack" id="tiersStack"></div>
+      </div>
+
+      <!-- Snowy Ground, Trunk & Smiling School Children with Santa Hats -->
+      <div class="bottom-scene" aria-hidden="true">
+        <svg viewBox="0 0 760 135">
+          <rect x="342" y="0" width="76" height="58" rx="6" fill="#7d4e2d" stroke="#1e2320" stroke-width="3.5"/>
+          <path d="M10,125 Q190,88 380,104 Q570,88 750,125 Z" fill="#eef6fc" stroke="#1e2320" stroke-width="3"/>
+
+          <!-- Child 1 -->
+          <g transform="translate(55, 28)">
+            <rect x="14" y="46" width="32" height="36" rx="10" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#f7cbb2" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="49" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Child 2 -->
+          <g transform="translate(135, 34)">
+            <rect x="14" y="46" width="32" height="34" rx="10" fill="#388e47" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#9c6443" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="11" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Child 3 -->
+          <g transform="translate(215, 32)">
+            <rect x="14" y="46" width="32" height="36" rx="10" fill="#4e8fd9" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#f9d8c3" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="49" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Child 4 -->
+          <g transform="translate(485, 32)">
+            <rect x="14" y="46" width="32" height="36" rx="10" fill="#f2b838" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#f7cbb2" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="11" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Child 5 -->
+          <g transform="translate(565, 34)">
+            <rect x="14" y="46" width="32" height="34" rx="10" fill="#9b6bc7" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#825034" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="49" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Child 6 -->
+          <g transform="translate(645, 28)">
+            <rect x="14" y="46" width="32" height="36" rx="10" fill="#388e47" stroke="#1e2320" stroke-width="2.5"/>
+            <circle cx="30" cy="30" r="18" fill="#f7cbb2" stroke="#1e2320" stroke-width="2.5"/>
+            <path d="M12,24 Q30,2 48,24 Z" fill="#d63e34" stroke="#1e2320" stroke-width="2.5"/>
+            <rect x="10" y="21" width="40" height="7" rx="3.5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="11" cy="11" r="5" fill="#fff" stroke="#1e2320" stroke-width="2"/>
+            <circle cx="24" cy="30" r="2" fill="#1e2320"/><circle cx="36" cy="30" r="2" fill="#1e2320"/>
+            <path d="M25,36 Q30,41 35,36" fill="none" stroke="#1e2320" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Smartboard Zoom & Teacher Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-day-pill" id="modalDayPill">Lucka 1</span>
+        <button class="modal-x" id="modalCloseX" type="button" aria-label="Stäng">✕</button>
+      </div>
+
+      <div class="modal-text-view" id="modalTextView"></div>
+      <textarea class="modal-editor" id="modalEditor" placeholder="Skriv dagens aktivitet för klassen..."></textarea>
+
+      <div class="modal-buttons">
+        <button class="act-btn btn-edit" id="btnEdit" type="button">✏️ Skriv egen text</button>
+        <button class="act-btn btn-save" id="btnSave" type="button">💾 Spara text</button>
+        <button class="act-btn btn-default" id="btnDefault" type="button">💡 Återställ dagens förslag</button>
+        <button class="act-btn btn-close-door" id="btnCloseDoor" type="button">🚪 Stäng luckan</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Colorful Bubble Title
+  const colors = ["#d63e34", "#388e47", "#f2b838", "#4e8fd9", "#9b6bc7", "#eb7c38", "#3aa89d"];
+  function paintTitle(el, text, shift) {
+    el.innerHTML = "";
+    [...text].forEach((c, i) => {
+      if (c === " ") {
+        const s = document.createElement("span");
+        s.innerHTML = "&nbsp;";
+        el.appendChild(s);
+        return;
+      }
+      const span = document.createElement("span");
+      span.className = "b-char";
+      span.textContent = c;
+      span.style.color = colors[(i + shift) % colors.length];
+      el.appendChild(span);
+    });
+  }
+  paintTitle(document.getElementById("titleRow1"), "JULKALENDER 2026", 0);
+  paintTitle(document.getElementById("titleRow2"), "ÅRSKURS 2", 3);
+
+  // 24 Built-in Daily Classroom Suggestions (Årskurs 2)
+  const suggestions = {
+    1: "🕯️ Första advent! Vi tänder första ljuset och berättar vad vi gillar mest med vintern.",
+    2: "🤝 Dagens snälluppdrag: Ge en klasskompis en fin komplimang idag!",
+    3: "📖 Högläsning i mysringen: Vi läser ett spännande vinterkapitel tillsammans.",
+    4: "❄️ Klipp en egen papperssnöflinga att hänga i klassrummets fönster.",
+    5: "💃 Rörelsepaus till julmusik! Vi dansar stoppdans i 5 minuter.",
+    6: "🧩 Julgåtan: Vad blir blötare ju mer den torkar? (Svar: En handduk!)",
+    7: "🎨 Rita din drömsnölykta eller en glad snögubbe i skrivboken.",
+    8: "🕯️ Andra advent! Vi sjunger en gemensam julsång i klassen.",
+    9: "🔢 Pepparkaksmatte: Lös dagens kluriga mattetal med tomtenissar!",
+    10: "🏅 Nobeldagen! Vi pratar om smarta uppfinningar och delar ut ett snällpris.",
+    11: "✍️ Skriv tre ord som rimmar på SNÖ, JUL och GRAN.",
+    12: "🤫 Hemlig kompis: Var extra hjälpsam mot någon utan att avslöja dig!",
+    13: "🕯️ Glad Lucia! Vi lyssnar på Luciasånger och myser tillsammans.",
+    14: "🤸 Gör 10 stjärnhopp och 10 snögubbe-knäböj bredvid bänken!",
+    15: "🕯️ Tredje advent! Berätta om en fin jultradition hemifrån.",
+    16: "🎲 Hänga gubbe med ett hemligt vinterord på tavlan!",
+    17: "💌 Rita och skriv ett litet julkort till någon du tycker om.",
+    18: "🧠 Minnesleken: Vi lägger 6 julsaker på bordet – vilken försvinner?",
+    19: "🌟 Klassens gemensamma stjärna: Alla skriver något bra vi lärt oss i höst.",
+    20: "🎶 Vi gissar jullåtar på bara de tre första tonerna!",
+    21: "❄️ Vintersolståndet! Årets mörkaste dag – nu vänder det mot ljuset igen.",
+    22: "🕯️ Fjärde advent! Vi önskar varandra ett härligt och vilsamt jullov.",
+    23: "🎅 Dagen före julafton! Gissa vad som gömmer sig i tomtens säck.",
+    24: "🎄 God Jul! Njut av ledigheten, lek i snön och ha en underbar jul!"
+  };
+
+  const KEY_OPEN = "jk2026_ak2_open_doors";
+  const KEY_TEXT = "jk2026_ak2_custom_texts";
+
+  let openSet = new Set(JSON.parse(localStorage.getItem(KEY_OPEN) || "[]"));
+  let customMap = JSON.parse(localStorage.getItem(KEY_TEXT) || "{}");
+
+  function persist() {
+    localStorage.setItem(KEY_OPEN, JSON.stringify([...openSet]));
+    localStorage.setItem(KEY_TEXT, JSON.stringify(customMap));
+  }
+
+  function getText(day) {
+    return (customMap[day] && customMap[day].trim()) ? customMap[day] : suggestions[day];
+  }
+
+  const rowsConfig = [
+    [1],
+    [2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+    [10, 11, 12],
+    [13, 14, 15, 16],
+    [17, 18, 19, 20],
+    [21, 22, 23, 24]
+  ];
+
+  const stackEl = document.getElementById("tiersStack");
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function buildDoors() {
+    stackEl.innerHTML = "";
+    rowsConfig.forEach((days, idx) => {
+      const row = document.createElement("div");
+      row.className = `tier tier-${idx + 1}`;
+
+      days.forEach((day) => {
+        const slot = document.createElement("div");
+        slot.className = "door-slot" + (openSet.has(day) ? " open" : "");
+        slot.dataset.day = day;
+
+        const back = document.createElement("div");
+        back.className = "door-back";
+        back.title = "Klicka för att förstora eller skriva egen text";
+        back.innerHTML = `
+          <div class="back-top"><span>${day} dec</span><span>🔍</span></div>
+          <div class="back-text" id="bText-${day}">${esc(getText(day))}</div>
+        `;
+        back.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showModal(day);
+        });
+
+        const shutBtn = document.createElement("button");
+        shutBtn.type = "button";
+        shutBtn.className = "quick-shut";
+        shutBtn.textContent = "✕";
+        shutBtn.title = "Stäng lucka " + day;
+        shutBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setDoor(day, false);
+        });
+
+        const leaf = document.createElement("div");
+        leaf.className = "door-leaf";
+        leaf.setAttribute("role", "button");
+        leaf.setAttribute("tabindex", "0");
+        leaf.setAttribute("aria-label", `Lucka ${day}`);
+        leaf.innerHTML = `<span class="door-number">${day}</span>`;
+
+        leaf.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setDoor(day, !openSet.has(day));
+        });
+
+        leaf.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setDoor(day, !openSet.has(day));
+          }
+        });
+
+        slot.appendChild(back);
+        slot.appendChild(shutBtn);
+        slot.appendChild(leaf);
+        row.appendChild(slot);
+      });
+
+      stackEl.appendChild(row);
+    });
+  }
+
+  function setDoor(day, open) {
+    const el = document.querySelector(`.door-slot[data-day="${day}"]`);
+    if (!el) return;
+    if (open) {
+      openSet.add(day);
+      el.classList.add("open");
+      chime(true);
+    } else {
+      openSet.delete(day);
+      el.classList.remove("open");
+      chime(false);
+    }
+    persist();
+  }
+
+  // Modal Controls
+  let currentDay = null;
+  const overlay = document.getElementById("modalOverlay");
+  const dayPill = document.getElementById("modalDayPill");
+  const textView = document.getElementById("modalTextView");
+  const editor = document.getElementById("modalEditor");
+  const btnEdit = document.getElementById("btnEdit");
+  const btnSave = document.getElementById("btnSave");
+  const btnDefault = document.getElementById("btnDefault");
+  const btnCloseDoor = document.getElementById("btnCloseDoor");
+  const modalCloseX = document.getElementById("modalCloseX");
+
+  function showModal(day) {
+    currentDay = day;
+    dayPill.textContent = day === 13 ? "🕯️ Lucka 13 – Lucia" : `🎄 Lucka ${day}`;
+    textView.textContent = getText(day);
+    textView.style.display = "flex";
+    editor.style.display = "none";
+    btnEdit.style.display = "inline-flex";
+    btnSave.style.display = "none";
+    overlay.classList.add("active");
+  }
+
+  function hideModal() {
+    overlay.classList.remove("active");
+    currentDay = null;
+  }
+
+  btnEdit.addEventListener("click", () => {
+    if (!currentDay) return;
+    editor.value = getText(currentDay);
+    textView.style.display = "none";
+    editor.style.display = "block";
+    btnEdit.style.display = "none";
+    btnSave.style.display = "inline-flex";
+    editor.focus();
+  });
+
+  btnSave.addEventListener("click", () => {
+    if (!currentDay) return;
+    const v = editor.value.trim();
+    if (v) customMap[currentDay] = v;
+    else delete customMap[currentDay];
+    persist();
+    const tEl = document.getElementById(`bText-${currentDay}`);
+    if (tEl) tEl.textContent = getText(currentDay);
+    textView.textContent = getText(currentDay);
+    editor.style.display = "none";
+    textView.style.display = "flex";
+    btnSave.style.display = "none";
+    btnEdit.style.display = "inline-flex";
+  });
+
+  btnDefault.addEventListener("click", () => {
+    if (!currentDay) return;
+    delete customMap[currentDay];
+    persist();
+    const def = suggestions[currentDay];
+    const tEl = document.getElementById(`bText-${currentDay}`);
+    if (tEl) tEl.textContent = def;
+    textView.textContent = def;
+    editor.value = def;
+    editor.style.display = "none";
+    textView.style.display = "flex";
+    btnSave.style.display = "none";
+    btnEdit.style.display = "inline-flex";
+  });
+
+  btnCloseDoor.addEventListener("click", () => {
+    if (!currentDay) return;
+    const d = currentDay;
+    hideModal();
+    setDoor(d, false);
+  });
+
+  modalCloseX.addEventListener("click", hideModal);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) hideModal();
+  });
+
+  // Polyphonic Swedish Julmusik Synthesizer
+  let ctx = null;
+  let playing = false;
+  let trackIdx = 0;
+  let step = 0;
+  let timer = null;
+
+  function initCtx() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+  }
+
+  function chime(open) {
+    try {
+      initCtx();
+      const now = ctx.currentTime;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(open ? 587.33 : 440, now);
+      o.frequency.exponentialRampToValueAtTime(open ? 880 : 293.66, now + 0.14);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(now);
+      o.stop(now + 0.23);
+    } catch (e) {}
+  }
+
+  const F = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+  };
+
+  const playlist = [
+    {
+      title: "♪ Bjällerklang",
+      msPerBeat: 250,
+      seq: [
+        [F.E5,1],[F.E5,1],[F.E5,2], [F.E5,1],[F.E5,1],[F.E5,2],
+        [F.E5,1],[F.G5,1],[F.C5,1.5],[F.D5,0.5],[F.E5,4],
+        [F.F5,1],[F.F5,1],[F.F5,1.5],[F.F5,0.5], [F.F5,1],[F.E5,1],[F.E5,1],[F.E5,0.5],[F.E5,0.5],
+        [F.E5,1],[F.D5,1],[F.D5,1],[F.E5,1],[F.D5,2],[F.G5,2]
+      ]
+    },
+    {
+      title: "♪ Nu tändas tusen juleljus",
+      msPerBeat: 350,
+      seq: [
+        [F.G4,1],[F.E4,1],[F.E4,1],[F.F4,1],[F.D4,1],[F.D4,1],
+        [F.C4,1],[F.E4,1],[F.G4,1],[F.G4,3],
+        [F.A4,1],[F.F4,1],[F.A4,1],[F.G4,1],[F.E4,1],[F.G4,1],
+        [F.F4,1],[F.D4,1],[F.B4,0.5],[F.D4,0.5],[F.C4,3]
+      ]
+    },
+    {
+      title: "♪ Hej tomtegubbar",
+      msPerBeat: 235,
+      seq: [
+        [F.C5,1],[F.G4,1],[F.E4,1],[F.C4,1],[F.D4,1],[F.E4,1],[F.F4,1],[F.D4,1],
+        [F.E4,1],[F.C4,1],[F.G4,2],[F.C5,2],
+        [F.D5,1],[F.B4,1],[F.G4,1],[F.B4,1],[F.C5,1],[F.A4,1],[F.F4,1],[F.A4,1],
+        [F.G4,1],[F.E4,1],[F.D4,2],[F.C4,3]
+      ]
+    },
+    {
+      title: "♪ Stilla natt",
+      msPerBeat: 410,
+      seq: [
+        [F.G4,1.5],[F.A4,0.5],[F.G4,1],[F.E4,3],
+        [F.G4,1.5],[F.A4,0.5],[F.G4,1],[F.E4,3],
+        [F.D5,2],[F.D5,1],[F.B4,3],
+        [F.C5,2],[F.C5,1],[F.G4,3]
+      ]
+    }
+  ];
+
+  function playNote(freq, sec) {
+    if (!ctx || !playing) return;
+    const now = ctx.currentTime;
+    const o1 = ctx.createOscillator();
+    const o2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    const sub = ctx.createGain();
+
+    o1.type = "sine";
+    o2.type = "triangle";
+    o1.frequency.setValueAtTime(freq, now);
+    o2.frequency.setValueAtTime(freq * 2, now);
+
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.06, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + sec * 1.35);
+
+    sub.gain.setValueAtTime(0.2, now);
+
+    o1.connect(g);
+    o2.connect(sub);
+    sub.connect(g);
+    g.connect(ctx.destination);
+
+    o1.start(now);
+    o2.start(now);
+    o1.stop(now + sec * 1.4);
+    o2.stop(now + sec * 1.4);
+  }
+
+  function tickMusic() {
+    if (!playing) return;
+    const tr = playlist[trackIdx];
+    const [freq, beats] = tr.seq[step];
+    const dur = beats * tr.msPerBeat;
+    playNote(freq, dur / 1000);
+    step = (step + 1) % tr.seq.length;
+    timer = setTimeout(tickMusic, dur);
+  }
+
+  const musicBtn = document.getElementById("musicBtn");
+  const musicEmoji = document.getElementById("musicEmoji");
+  const musicLabel = document.getElementById("musicLabel");
+  const trackName = document.getElementById("trackName");
+  const nextTrackBtn = document.getElementById("nextTrackBtn");
+
+  function syncMusicUI() {
+    if (playing) {
+      musicBtn.classList.add("playing");
+      musicEmoji.textContent = "🎶";
+      musicLabel.textContent = "Julmusik: På";
+      trackName.textContent = playlist[trackIdx].title;
+      trackName.classList.add("visible");
+      nextTrackBtn.classList.add("visible");
+    } else {
+      musicBtn.classList.remove("playing");
+      musicEmoji.textContent = "🎵";
+      musicLabel.textContent = "Julmusik: Av";
+      trackName.classList.remove("visible");
+      nextTrackBtn.classList.remove("visible");
+    }
+  }
+
+  musicBtn.addEventListener("click", () => {
+    playing = !playing;
+    if (playing) {
+      initCtx();
+      step = 0;
+      syncMusicUI();
+      tickMusic();
+    } else {
+      clearTimeout(timer);
+      syncMusicUI();
+    }
+  });
+
+  nextTrackBtn.addEventListener("click", () => {
+    clearTimeout(timer);
+    trackIdx = (trackIdx + 1) % playlist.length;
+    step = 0;
+    syncMusicUI();
+    if (playing) tickMusic();
+  });
+
+  buildDoors();
+</script>
+</body>
+</html>
