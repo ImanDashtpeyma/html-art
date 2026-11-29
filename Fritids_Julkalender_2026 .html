@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fritids Julkalender 2026</title>
+  <style>
+    /* =========================================================================
+       1. BASE RESET, SYSTEM FONT STACKS & 16:9 CLASSROOM TV VIEWPORT LAYOUT
+       (100% standalone & offline-ready – zero external fonts, CDNs, or URLs)
+       ========================================================================= */
+    :root {
+      --font-display: 'Trebuchet MS', 'Segoe UI Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --gold-light: #fef08a;
+      --gold-main: #fde047;
+      --gold-warm: #fbbf24;
+      --gold-deep: #b45309;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(ellipse at 50% 0%, #1b3b73 0%, #0f234a 46%, #071126 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Zero-scroll 100vh fit on classroom TVs (16:9), laptops & landscape tablets */
+    @media (min-width: 900px) and (min-height: 520px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. NORDIC WINTER NIGHT SKY: AURORA BOREALIS, CRESCENT MOON & STARS
+       ========================================================================= */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    @keyframes auroraDrift1 {
+      0%, 100% { transform: translateX(-6%) skewX(-12deg) scaleY(1); opacity: 0.48; }
+      50% { transform: translateX(6%) skewX(8deg) scaleY(1.18); opacity: 0.74; }
+    }
+
+    @keyframes auroraDrift2 {
+      0%, 100% { transform: translateX(5%) skewX(10deg) scaleY(1.1); opacity: 0.38; }
+      50% { transform: translateX(-7%) skewX(-10deg) scaleY(0.92); opacity: 0.64; }
+    }
+
+    .aurora-ribbon-1 {
+      position: absolute;
+      top: -4rem;
+      left: -25%;
+      width: 150%;
+      height: 16rem;
+      border-radius: 9999px;
+      filter: blur(52px);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(45, 212, 191, 0.38), rgba(52, 211, 153, 0.26));
+      animation: auroraDrift1 14s ease-in-out infinite;
+    }
+
+    .aurora-ribbon-2 {
+      position: absolute;
+      top: 1.5rem;
+      right: -25%;
+      width: 140%;
+      height: 13rem;
+      border-radius: 9999px;
+      filter: blur(48px);
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(110, 231, 183, 0.32), rgba(129, 140, 248, 0.2));
+      animation: auroraDrift2 18s ease-in-out infinite;
+    }
+
+    .moon-halo {
+      position: absolute;
+      top: 1.25rem;
+      right: 2rem;
+      width: 6.5rem;
+      height: 6.5rem;
+      border-radius: 9999px;
+      background: rgba(253, 230, 138, 0.16);
+      filter: blur(22px);
+    }
+
+    .moon-svg {
+      position: absolute;
+      top: 1.55rem;
+      right: 2.35rem;
+      width: 4.5rem;
+      height: 4.5rem;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.7));
+    }
+
+    .starfield-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff7cc;
+      border-radius: 9999px;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Top Fairy Lights (Ljusslinga) */
+    .fairy-lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.85rem;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fairy-lights-svg {
+      width: 100%;
+      height: 1.85rem;
+      display: block;
+    }
+
+    @keyframes fairyGlowA {
+      0%, 100% { opacity: 1; transform: scale(1.08); }
+      50% { opacity: 0.4; transform: scale(0.92); }
+    }
+
+    @keyframes fairyGlowB {
+      0%, 100% { opacity: 0.42; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .fairy-bulb-a {
+      animation: fairyGlowA 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .fairy-bulb-b {
+      animation: fairyGlowB 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Interactive Snow & Celebration Particle Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Bottom Landscape: Snowy Hills, Pine Forest & Swedish Red Stuga */
+    .landscape-layer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .landscape-svg {
+      width: 100%;
+      height: clamp(4.6rem, 9.5vh, 7.2rem);
+      display: block;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0.65; }
+      50% { transform: translateY(-16px) translateX(5px) scale(1.15); opacity: 0.35; }
+      100% { transform: translateY(-32px) translateX(10px) scale(1.55); opacity: 0; }
+    }
+
+    .chimney-smoke-1 { animation: smokeRise 4.2s ease-out infinite; }
+    .chimney-smoke-2 { animation: smokeRise 4.2s ease-out 2.1s infinite; }
+
+    /* Interactive Tiny Nisse Door in Bottom-Left Corner */
+    .nisse-door-btn {
+      position: fixed;
+      bottom: 0.15rem;
+      left: 0.55rem;
+      z-index: 25;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease;
+    }
+
+    .nisse-door-btn:hover { transform: scale(1.08); }
+    .nisse-door-btn:active { transform: scale(0.95); }
+
+    @media (max-width: 640px) {
+      .nisse-door-btn {
+        transform: scale(0.76);
+        transform-origin: bottom left;
+        left: 0.3rem;
+      }
+    }
+
+    @keyframes nissePeek {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+
+    @keyframes nisseWaveExcited {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(-14deg) scale(1.12); }
+      50% { transform: translateY(-4px) rotate(14deg) scale(1.12); }
+      75% { transform: translateY(-6px) rotate(-10deg) scale(1.08); }
+    }
+
+    .nisse-peeking {
+      animation: nissePeek 3.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .nisse-waving {
+      animation: nisseWaveExcited 0.65s ease-in-out 2;
+      transform-origin: bottom center;
+    }
+
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .lantern-glow {
+      animation: lanternPulse 2.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* =========================================================================
+       3. TOP HEADER BAR, PROMINENT 2026 BADGE & JULMUSIK CONTROLS
+       ========================================================================= */
+    .app-header {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      padding: 1.05rem 1.35rem 0.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left { justify-content: flex-start; }
+    .header-right { justify-content: flex-end; }
+
+    .header-center {
+      text-align: center;
+      flex: 1 1 auto;
+      min-width: 220px;
+      padding: 0 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.55vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--gold-main);
+      text-shadow:
+        0 3px 0 #78350f,
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(253, 224, 71, 0.42);
+      line-height: 1.08;
+    }
+
+    /* Prominent Snow-Trimmed Golden Year 2026 Badge Directly Underneath Title */
+    .year-badge-wrap {
+      margin-top: 0.24rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      position: relative;
+      padding: 0.16rem 1.15rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      border: 2px solid var(--gold-main);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.48),
+        0 0 16px rgba(253, 224, 71, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .year-badge-wrap::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 16%;
+      right: 16%;
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.45), #ffffff, rgba(255,255,255,0.45));
+      pointer-events: none;
+    }
+
+    .year-flake {
+      font-size: clamp(0.82rem, 1.15vw, 1.05rem);
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+    }
+
+    .year-badge-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 1.55vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #fffbeb;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+      line-height: 1.1;
+    }
+
+    @media (max-width: 1180px) {
+      .app-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-top: 1.15rem;
+      }
+      .header-center {
+        order: -1;
+        width: 100%;
+      }
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0.85rem;
+      padding: 0.38rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .counter-pill { color: var(--gold-light); }
+
+    .music-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      border-radius: 0.85rem;
+      padding: 0.28rem 0.52rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .music-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.52rem;
+      border-radius: 0.65rem;
+      border: none;
+      background: rgba(251, 191, 36, 0.26);
+      color: #fef3c7;
+      font-family: var(--font-body);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .music-toggle-btn:hover { background: rgba(251, 191, 36, 0.42); }
+    .music-toggle-btn:active { transform: scale(0.95); }
+
+    .melody-select {
+      background: rgba(15, 23, 42, 0.88);
+      color: #fef3c7;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.48rem;
+      border-radius: 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .melody-select:focus { border-color: var(--gold-main); }
+
+    .volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0 0.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .volume-wrap { display: none; }
+    }
+
+    input[type="range"].jul-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 4.2rem;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].jul-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fcd34d;
+      border: 2px solid #78350f;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    input[type="range"].jul-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fcd34d;
+      border: 2px solid #78350f;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    @keyframes eqDance1 { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+    @keyframes eqDance2 { 0%, 100% { height: 12px; } 50% { height: 5px; } }
+    @keyframes eqDance3 { 0%, 100% { height: 6px; } 50% { height: 14px; } }
+
+    .eq-wrap {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      padding-left: 2px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: var(--gold-main);
+      display: inline-block;
+    }
+    .eq-bar-1 { animation: eqDance1 0.75s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqDance2 0.62s ease-in-out infinite; }
+    .eq-bar-3 { animation: eqDance3 0.85s ease-in-out infinite; }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.4rem 0.66rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hdr-btn:active { transform: scale(0.95); }
+
+    .hdr-btn-edit {
+      background: rgba(251, 191, 36, 0.24);
+      border-color: rgba(253, 224, 71, 0.48);
+      color: var(--gold-light);
+    }
+
+    .hdr-btn-edit:hover { background: rgba(251, 191, 36, 0.38); }
+
+    .hdr-btn-save {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #d1fae5;
+    }
+
+    .hdr-btn-save:hover { background: rgba(16, 185, 129, 0.38); }
+
+    @media (max-width: 640px) {
+      .hide-mobile { display: none; }
+    }
+
+    /* Toast Notification on Save */
+    .save-toast {
+      position: fixed;
+      top: 4.2rem;
+      right: 1.25rem;
+      z-index: 95;
+      background: linear-gradient(90deg, #065f46, #047857);
+      color: #ecfdf5;
+      border: 2px solid #34d399;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .save-toast.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       4. MAIN 24-DOOR SQUARE CALENDAR GRID (6x4 ON TV/DESKTOP, 4x6 ON MOBILE)
+       ========================================================================= */
+    .calendar-stage {
+      position: relative;
+      z-index: 20;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 0.35rem 1.45rem clamp(2.1rem, 4.5vh, 3.1rem);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .calendar-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.5rem, 1.05vw, 0.95rem);
+    }
+
+    @media (max-width: 768px) {
+      .calendar-stage {
+        padding: 0.5rem 0.85rem 3.8rem;
+      }
+      .calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(6, minmax(84px, 1fr));
+        gap: 0.55rem;
+      }
+    }
+
+    /* 3D Door Slot */
+    .door-slot {
+      perspective: 1150px;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 78px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      border-radius: 1.05rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.46), inset 0 0 0 2px rgba(254, 240, 138, 0.34);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .door-slot:hover {
+      transform: translateY(-4px) scale(1.028);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.56), 0 0 26px rgba(253, 224, 71, 0.48);
+      z-index: 10;
+    }
+
+    .door-slot:active { transform: scale(0.98); }
+
+    .door-slot:focus-visible {
+      outline: 4px solid var(--gold-main);
+      outline-offset: 2px;
+    }
+
+    /* Warm glowing interior behind the swinging door while opening */
+    .door-interior {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.05rem;
+      background: radial-gradient(circle at 50% 45%, #fffbeb 0%, #fde68a 55%, #f59e0b 100%);
+      color: #451a03;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(180, 83, 9, 0.48);
+      overflow: hidden;
+    }
+
+    .door-interior-day {
+      font-size: clamp(0.62rem, 0.8vw, 0.78rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(120, 53, 15, 0.85);
+      line-height: 1.1;
+    }
+
+    .door-interior-emoji {
+      font-size: clamp(1.5rem, 2.6vw, 2.45rem);
+      margin: 0.15rem 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+    }
+
+    .door-interior-cat {
+      font-size: clamp(0.62rem, 0.82vw, 0.8rem);
+      font-weight: 800;
+      color: #451a03;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 92%;
+    }
+
+    /* Swinging Front Door Leaf */
+    .door-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.05rem;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid rgba(254, 243, 199, 0.52);
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.28), inset 0 -5px 12px rgba(0, 0, 0, 0.32);
+      backface-visibility: hidden;
+    }
+
+    .door-front::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 0.72rem;
+      border: 1.5px dashed rgba(254, 249, 195, 0.44);
+      pointer-events: none;
+    }
+
+    .door-front::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      border-radius: 0 0 999px 999px;
+      background: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .door-ornament {
+      position: absolute;
+      top: 0.35rem;
+      left: 0.5rem;
+      font-size: clamp(0.75rem, 1.05vw, 1rem);
+      opacity: 0.9;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .door-knob {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fffbeb, #fbbf24 60%, #b45309);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .door-slot.is-open .door-front {
+      transform: rotateY(-115deg);
+      pointer-events: none;
+    }
+
+    /* Festive Door Color Themes */
+    .theme-red { background: linear-gradient(145deg, #dc2626 0%, #881337 100%); }
+    .theme-green { background: linear-gradient(145deg, #16a34a 0%, #064e3b 100%); }
+    .theme-blue { background: linear-gradient(145deg, #2563eb 0%, #1e3a8a 100%); }
+    .theme-ginger { background: linear-gradient(145deg, #b45309 0%, #78350f 100%); }
+    .theme-gold {
+      background: linear-gradient(145deg, #f59e0b 0%, #b45309 100%);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55), inset 0 2px 8px rgba(255, 255, 255, 0.45);
+    }
+
+    .door-special-halo {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 22px rgba(253, 224, 71, 0.55), inset 0 0 0 2px rgba(254, 240, 138, 0.72);
+    }
+
+    .door-number {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.38), 0 6px 14px rgba(0, 0, 0, 0.35);
+      letter-spacing: -0.02em;
+    }
+
+    .theme-gold .door-number {
+      color: #fffbeb;
+      text-shadow: 0 3px 0 #78350f, 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================================
+       5. CLASSROOM TV ACTIVITY MODAL (WITH INLINE QUICK-EDIT!) & SETTINGS MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.is-visible { display: flex; }
+    .editor-backdrop { z-index: 50; background: rgba(2, 6, 23, 0.84); }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.84) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .tv-modal-card {
+      width: 100%;
+      max-width: 48rem;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1.75rem;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+      color: #0f172a;
+      border: 4px solid var(--gold-warm);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+      animation: modalPop 0.34s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    .tv-modal-header {
+      background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #b91c1c 100%);
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--gold-warm);
+      flex-shrink: 0;
+    }
+
+    .tv-modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tv-modal-day {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--gold-main);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .tv-modal-cat {
+      padding: 0.36rem 0.9rem;
+      border-radius: 9999px;
+      font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+      font-weight: 800;
+      background: var(--gold-main);
+      color: #450a0a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-inline-edit-toggle {
+      padding: 0.42rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(254, 240, 138, 0.85);
+      background: rgba(127, 29, 29, 0.72);
+      color: #fffbeb;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-inline-edit-toggle:hover {
+      background: #7f1d1d;
+      transform: scale(1.04);
+    }
+
+    .tv-modal-body {
+      padding: 1.55rem 1.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .tv-modal-emoji {
+      font-size: clamp(3.5rem, 6.2vw, 5.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    .tv-modal-text {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.4vw, 2.1rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.36;
+      max-width: 40rem;
+      white-space: pre-wrap;
+    }
+
+    /* Inline Quick-Edit Form Inside the Day Modal */
+    .inline-edit-panel {
+      width: 100%;
+      max-width: 40rem;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 1.15rem;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.14);
+    }
+
+    .inline-edit-grid-top {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 0.65rem;
+    }
+
+    .inline-edit-grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 560px) {
+      .inline-edit-grid-top, .inline-edit-grid-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inline-lbl {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      margin-bottom: 0.25rem;
+    }
+
+    .inline-inp, .inline-txt {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .inline-txt {
+      font-size: 1rem;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .inline-inp:focus, .inline-txt:focus {
+      border-color: #d97706;
+      background: #ffffff;
+    }
+
+    .inline-chk-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .inline-chk-box input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #d97706;
+    }
+
+    .inline-edit-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.15rem;
+    }
+
+    .btn-inline-cancel {
+      padding: 0.52rem 0.95rem;
+      border-radius: 0.7rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-inline-save {
+      padding: 0.52rem 1.15rem;
+      border-radius: 0.7rem;
+      border: none;
+      background: linear-gradient(90deg, #059669, #10b981);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Riddle Reveal Box */
+    .riddle-box-wrap {
+      width: 100%;
+      max-width: 34rem;
+      margin-top: 1.25rem;
+    }
+
+    .reveal-btn {
+      padding: 0.82rem 1.7rem;
+      border-radius: 1rem;
+      border: 2px solid #fde68a;
+      background: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.75vw, 1.45rem);
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    .reveal-btn:hover { filter: brightness(1.07); }
+    .reveal-btn:active { transform: scale(0.96); }
+
+    .riddle-answer-card {
+      margin-top: 0.6rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 1rem;
+      background: #d1fae5;
+      border: 3px solid #10b981;
+      color: #064e3b;
+      box-shadow: inset 0 2px 6px rgba(6, 78, 59, 0.1);
+    }
+
+    .riddle-answer-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #047857;
+      margin-bottom: 0.2rem;
+    }
+
+    .riddle-answer-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.25vw, 1.95rem);
+      font-weight: 800;
+    }
+
+    /* 30-Second Movement Timer Panel */
+    .timer-panel {
+      width: 100%;
+      max-width: 34rem;
+      margin-top: 1.25rem;
+      background: rgba(224, 242, 254, 0.94);
+      border: 2px solid #7dd3fc;
+      border-radius: 1.15rem;
+      padding: 0.95rem 1.15rem;
+      box-shadow: inset 0 2px 6px rgba(14, 116, 144, 0.12);
+    }
+
+    .timer-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .timer-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .timer-start-btn {
+      padding: 0.62rem 1.15rem;
+      border-radius: 0.85rem;
+      border: none;
+      background: linear-gradient(90deg, #059669 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+      cursor: pointer;
+    }
+
+    .timer-reset-btn {
+      padding: 0.62rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 2px solid #7dd3fc;
+      background: #ffffff;
+      color: #0c4a6e;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .timer-readout {
+      padding: 0.32rem 0.9rem;
+      border-radius: 0.85rem;
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0c4a6e;
+      min-width: 5.3rem;
+      text-align: center;
+    }
+
+    .timer-readout small { font-size: 1rem; color: #0284c7; }
+
+    .timer-track {
+      width: 100%;
+      height: 0.92rem;
+      background: #bae6fd;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid #7dd3fc;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981 0%, #fbbf24 55%, #ef4444 100%);
+      transition: width 0.3s linear;
+    }
+
+    .timer-status-msg {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    /* TV Modal Footer */
+    .tv-modal-footer {
+      background: rgba(253, 230, 138, 0.75);
+      padding: 0.8rem 1.4rem;
+      border-top: 2px solid #fcd34d;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .btn-close-door {
+      padding: 0.72rem 1.65rem;
+      border-radius: 0.95rem;
+      border: 2px solid #fca5a5;
+      background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.35);
+      cursor: pointer;
+    }
+
+    .btn-close-door:hover { filter: brightness(1.08); }
+
+    /* Educator Settings Modal */
+    .editor-card {
+      width: 100%;
+      max-width: 52rem;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1.65rem;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .editor-header {
+      padding: 1rem 1.4rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .editor-header h2 { margin: 0; font-size: 1.22rem; color: var(--gold-main); }
+    .editor-header p { margin: 0.2rem 0 0; font-size: 0.8rem; color: #cbd5e1; }
+
+    .editor-body {
+      padding: 1.25rem 1.4rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      flex: 1 1 auto;
+    }
+
+    .editor-panel {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid #334155;
+      border-radius: 1.15rem;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .editor-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .editor-row-3 {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .editor-row-2, .editor-row-3 { grid-template-columns: 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      margin-bottom: 0.32rem;
+    }
+
+    .editor-input, .editor-select, .editor-textarea {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: 0.75rem;
+      background: #020617;
+      border: 1px solid #475569;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .editor-input:focus, .editor-select:focus, .editor-textarea:focus {
+      border-color: var(--gold-warm);
+    }
+
+    .bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-bulk-green {
+      padding: 0.58rem 0.88rem;
+      border-radius: 0.75rem;
+      border: 1px solid #34d399;
+      background: #065f46;
+      color: #ecfdf5;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-bulk-red {
+      padding: 0.58rem 0.88rem;
+      border-radius: 0.75rem;
+      border: none;
+      background: #be123c;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback-bar {
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      font-size: 0.82rem;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .confirm-btns { display: flex; gap: 0.4rem; }
+
+    .btn-yes {
+      padding: 0.28rem 0.7rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: #f59e0b;
+      color: #020617;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-no {
+      padding: 0.28rem 0.7rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: #334155;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 0.62rem 0.85rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .checkbox-card input {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--gold-warm);
+      cursor: pointer;
+    }
+
+    .editor-footer {
+      padding: 0.9rem 1.4rem;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .save-badge { font-size: 0.88rem; font-weight: 700; color: #34d399; }
+
+    .btn-save-close {
+      padding: 0.62rem 1.35rem;
+      border-radius: 0.85rem;
+      border: none;
+      background: var(--gold-warm);
+      color: #020617;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-close-x {
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.75rem;
+      border: none;
+      background: #334155;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NORDIC WINTER NIGHT SKY: AURORA BOREALIS, GOLDEN CRESCENT MOON & TWINKLING STARS -->
+  <div class="sky-layer" aria-hidden="true">
+    <div class="aurora-ribbon-1"></div>
+    <div class="aurora-ribbon-2"></div>
+    <div class="moon-halo"></div>
+    <svg class="moon-svg" viewBox="0 0 80 80" fill="none">
+      <path d="M51 12C33.5 14 21 29.5 23 47C25 63.5 39 75 55.5 73C41.5 67 33 52 35.5 36.5C37.5 24.5 43.5 16.5 51 12Z" fill="url(#crescentMoonGrad)" />
+      <circle cx="57" cy="28" r="2.2" fill="#fef08a" fill-opacity="0.85" />
+      <circle cx="64" cy="42" r="1.5" fill="#fef08a" fill-opacity="0.7" />
+      <defs>
+        <linearGradient id="crescentMoonGrad" x1="23" y1="12" x2="56" y2="73" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fef9c3" />
+          <stop offset="0.55" stop-color="#fde047" />
+          <stop offset="1" stop-color="#f59e0b" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div id="starfield" class="starfield-layer"></div>
+  </div>
+
+  <!-- COLORFUL BLINKING CHRISTMAS STRING LIGHTS (LJUSSLINGA) -->
+  <div class="fairy-lights-bar" aria-hidden="true">
+    <svg class="fairy-lights-svg" viewBox="0 0 1440 34" fill="none" preserveAspectRatio="none">
+      <path d="M0 4 Q120 22 240 4 Q360 22 480 4 Q600 22 720 4 Q840 22 960 4 Q1080 22 1200 4 Q1320 22 1440 4" stroke="#334155" stroke-width="2" fill="none" />
+      <circle cx="60" cy="11" r="4.5" fill="#fde047" class="fairy-bulb-a" />
+      <circle cx="120" cy="13" r="4.5" fill="#f87171" class="fairy-bulb-b" />
+      <circle cx="180" cy="11" r="4.5" fill="#34d399" class="fairy-bulb-a" />
+      <circle cx="300" cy="11" r="4.5" fill="#60a5fa" class="fairy-bulb-b" />
+      <circle cx="360" cy="13" r="4.5" fill="#fde047" class="fairy-bulb-a" />
+      <circle cx="420" cy="11" r="4.5" fill="#f87171" class="fairy-bulb-b" />
+      <circle cx="540" cy="11" r="4.5" fill="#34d399" class="fairy-bulb-a" />
+      <circle cx="600" cy="13" r="4.5" fill="#fde047" class="fairy-bulb-b" />
+      <circle cx="660" cy="11" r="4.5" fill="#f87171" class="fairy-bulb-a" />
+      <circle cx="780" cy="11" r="4.5" fill="#fde047" class="fairy-bulb-b" />
+      <circle cx="840" cy="13" r="4.5" fill="#34d399" class="fairy-bulb-a" />
+      <circle cx="900" cy="11" r="4.5" fill="#60a5fa" class="fairy-bulb-b" />
+      <circle cx="1020" cy="11" r="4.5" fill="#f87171" class="fairy-bulb-a" />
+      <circle cx="1080" cy="13" r="4.5" fill="#fde047" class="fairy-bulb-b" />
+      <circle cx="1140" cy="11" r="4.5" fill="#34d399" class="fairy-bulb-a" />
+      <circle cx="1260" cy="11" r="4.5" fill="#fde047" class="fairy-bulb-b" />
+      <circle cx="1320" cy="13" r="4.5" fill="#f87171" class="fairy-bulb-a" />
+      <circle cx="1380" cy="11" r="4.5" fill="#34d399" class="fairy-bulb-b" />
+    </svg>
+  </div>
+
+  <!-- FALLING SNOWFLAKES & CELEBRATION PARTICLE CANVAS -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- COZY SWEDISH WINTER LANDSCAPE & RED STUGA WITH CHIMNEY SMOKE -->
+  <div class="landscape-layer" aria-hidden="true">
+    <svg class="landscape-svg" viewBox="0 0 1440 165" fill="none" preserveAspectRatio="none">
+      <path d="M0 95C240 48 480 120 720 84C960 48 1200 105 1440 68V165H0V95Z" fill="#1e3a6e" fill-opacity="0.6" />
+      <polygon points="145,125 162,72 179,125" fill="#0f294a" />
+      <polygon points="150,104 162,64 174,104" fill="#163b66" />
+      <polygon points="182,128 196,84 210,128" fill="#0f294a" />
+      <polygon points="212,130 224,94 236,130" fill="#163b66" />
+      <polygon points="1180,124 1196,74 1212,124" fill="#0f294a" />
+      <polygon points="1355,122 1373,66 1391,122" fill="#0f294a" />
+      <polygon points="1388,126 1402,82 1416,126" fill="#163b66" />
+      <!-- Cozy Red Swedish Stuga -->
+      <g transform="translate(1235, 58)">
+        <rect x="64" y="8" width="11" height="22" rx="1.5" fill="#7f1d1d" />
+        <circle cx="69" cy="4" r="4.5" fill="#e2e8f0" fill-opacity="0.55" class="chimney-smoke-1" />
+        <circle cx="71" cy="2" r="4" fill="#e2e8f0" fill-opacity="0.45" class="chimney-smoke-2" />
+        <rect x="14" y="34" width="72" height="44" rx="2" fill="#b91c1c" stroke="#fef2f2" stroke-width="1.5" />
+        <polygon points="6,36 50,10 94,36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <polygon points="12,36 50,14 88,36" fill="#991b1b" />
+        <path d="M6 36 L50 10 L94 36" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="24" y="46" width="16" height="16" rx="2" fill="#fde047" stroke="#ffffff" stroke-width="2" />
+        <line x1="32" y1="46" x2="32" y2="62" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="24" y1="54" x2="40" y2="54" stroke="#ffffff" stroke-width="1.5" />
+        <rect x="60" y="46" width="16" height="16" rx="2" fill="#fde047" stroke="#ffffff" stroke-width="2" />
+        <line x1="68" y1="46" x2="68" y2="62" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="60" y1="54" x2="76" y2="54" stroke="#ffffff" stroke-width="1.5" />
+        <rect x="44" y="52" width="12" height="26" rx="1.5" fill="#78350f" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+      <path d="M0 122C320 84 610 144 940 108C1180 82 1330 112 1440 100V165H0V122Z" fill="#dbeafe" fill-opacity="0.22" />
+      <path d="M0 138C360 115 740 152 1120 126C1280 116 1380 128 1440 124V165H0V138Z" fill="#f8fafc" fill-opacity="0.95" />
+    </svg>
+  </div>
+
+  <!-- INTERACTIVE LITTLE WOODEN NISSE DOOR IN BOTTOM-LEFT CORNER -->
+  <button
+    id="nisseDoorBtn"
+    type="button"
+    class="nisse-door-btn"
+    title="Klicka på Nisses dörr! 🎅✨"
+    aria-label="Klicka på Nisses lilla dörr"
+  >
+    <svg width="86" height="94" viewBox="0 0 92 102" fill="none">
+      <path d="M16 98V48C16 29 29 18 45 18C61 18 74 29 74 48V98H16Z" fill="#64748b" />
+      <path d="M23 98V49C23 34 32 25 45 25C58 25 67 34 67 49V98H23Z" fill="#fde68a" />
+      <g id="nisseCharacterGroup" class="nisse-peeking">
+        <path d="M36 62 L44 37 L53 62 Z" fill="#dc2626" />
+        <circle cx="44" cy="36" r="2.8" fill="#ffffff" />
+        <circle cx="44" cy="65" r="5.5" fill="#fed7aa" />
+        <path d="M38 67 Q44 79 50 67 Z" fill="#f8fafc" />
+        <circle cx="42.2" cy="64" r="1" fill="#1e293b" />
+        <circle cx="45.8" cy="64" r="1" fill="#1e293b" />
+        <circle cx="44" cy="66.2" r="1.6" fill="#f87171" />
+      </g>
+      <path d="M23 98V49C23 34 31 25 41 25V98H23Z" fill="#991b1b" stroke="#fde68a" stroke-width="1.8" />
+      <circle cx="32" cy="52" r="5.5" stroke="#16a34a" stroke-width="3" />
+      <circle cx="32" cy="57.5" r="1.5" fill="#ef4444" />
+      <circle cx="11" cy="52" r="9.5" fill="#fef08a" fill-opacity="0.4" class="lantern-glow" />
+      <rect x="7" y="47" width="8" height="10" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+      <line x1="76" y1="60" x2="72" y2="98" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="85" y1="62" x2="81" y2="98" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="75" y1="69" x2="84" y2="70" stroke="#fbbf24" stroke-width="2" />
+      <line x1="74" y1="78" x2="83" y2="79" stroke="#fbbf24" stroke-width="2" />
+      <line x1="73" y1="87" x2="82" y2="88" stroke="#fbbf24" stroke-width="2" />
+    </svg>
+  </button>
+
+  <!-- TOP HEADER BAR -->
+  <header class="app-header">
+    <!-- Left: Door Count Pill & Lush Polyphonic Julmusik Controls -->
+    <div class="header-left">
+      <span class="glass-pill counter-pill">
+        <span>🎄</span>
+        <span>24 luckor</span>
+      </span>
+
+      <div class="music-bar">
+        <button id="musicToggleBtn" type="button" class="music-toggle-btn" title="Slå på eller av julmusik">
+          <span id="musicStatusIcon">🎵</span>
+          <span id="musicStatusText">Julmusik: På</span>
+          <span id="musicNotesAnim" class="eq-wrap hidden" aria-hidden="true">
+            <span class="eq-bar eq-bar-1"></span>
+            <span class="eq-bar eq-bar-2"></span>
+            <span class="eq-bar eq-bar-3"></span>
+          </span>
+        </button>
+
+        <select id="melodySelect" class="melody-select" aria-label="Välj julmelodi" title="Välj julmelodi">
+          <option value="stillanatt">✨ Stilla natt</option>
+          <option value="tusen">🕯️ Nu tändas tusen juleljus</option>
+          <option value="glans">🎄 Gläns över sjö och strand</option>
+          <option value="bjallerklang">🔔 Bjällerklang</option>
+          <option value="tomtegubbar">🎅 Hej tomtegubbar</option>
+          <option value="julmix">🎶 Julmix (Alla 5)</option>
+        </select>
+
+        <div class="volume-wrap" title="Volym på julmusiken">
+          <span style="font-size: 0.78rem;">🔉</span>
+          <input id="musicVolumeSlider" type="range" min="0" max="100" value="55" aria-label="Volym på julmusik" class="jul-slider" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Main Classroom TV Title & Prominent 2026 Badge Underneath -->
+    <div class="header-center">
+      <h1 id="calendarTitleDisplay" class="main-title">Fritids Julkalender</h1>
+      <div class="year-badge-wrap">
+        <span class="year-flake" aria-hidden="true">❄️</span>
+        <span id="calendarYearDisplay" class="year-badge-text">2026</span>
+        <span class="year-flake" aria-hidden="true">❄️</span>
+      </div>
+    </div>
+
+    <!-- Right: Sound Effects, Save HTML, Fullscreen & Educator Edit Button -->
+    <div class="header-right">
+      <button id="sfxToggleBtn" type="button" class="hdr-btn" title="Slå på eller av ljudeffekter">
+        <span id="sfxIcon">🔔</span>
+        <span id="sfxLabel" class="hide-mobile">Ljud: På</span>
+      </button>
+
+      <button id="saveHtmlBtn" type="button" class="hdr-btn hdr-btn-save" title="Spara och ladda ner kalendern som HTML-fil">
+        <span>💾</span>
+        <span class="hide-mobile">Spara</span>
+      </button>
+
+      <button id="fullscreenBtn" type="button" class="hdr-btn" title="Helskärm för TV">
+        <span>📺</span>
+        <span id="fullscreenLabel" class="hide-mobile">Helskärm</span>
+      </button>
+
+      <button id="openEditorBtn" type="button" class="hdr-btn hdr-btn-edit" title="Redigera texter för valfri dag">
+        <span>⚙️</span>
+        <span class="hide-mobile">Redigera</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="saveToast" class="save-toast" role="status" aria-live="polite">
+    ✅ Sparad som Fritids_Julkalender_2026.html!
+  </div>
+
+  <!-- MAIN 24-DOOR SQUARE CALENDAR GRID (6x4 ON CLASSROOM TV) -->
+  <main class="calendar-stage">
+    <div id="calendarGrid" class="calendar-grid" aria-label="Julkalender med 24 luckor"></div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- TV DOOR ACTIVITY MODAL (WITH DIRECT INLINE TEXT EDITOR)                 -->
+  <!-- ======================================================================= -->
+  <div id="doorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalDoorNumberBadge">
+    <div class="tv-modal-card">
+      <div class="tv-modal-header">
+        <div class="tv-modal-header-left">
+          <span id="modalDoorNumberBadge" class="tv-modal-day">Lucka 1</span>
+          <span id="modalCategoryPill" class="tv-modal-cat">⭐ Start</span>
+        </div>
+        <button id="toggleInlineEditBtn" type="button" class="btn-inline-edit-toggle" title="Ändra texten för denna lucka">
+          ✏️ Ändra text
+        </button>
+      </div>
+
+      <div class="tv-modal-body">
+        <div id="modalEmoji" class="tv-modal-emoji">🎅</div>
+
+        <!-- Standard TV Presentation View -->
+        <div id="modalViewContainer" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+          <p id="modalActivityText" class="tv-modal-text">Hej kompisar!</p>
+
+          <!-- Riddle Section -->
+          <div id="riddleSection" class="riddle-box-wrap hidden">
+            <button id="revealAnswerBtn" type="button" class="reveal-btn">👀 Visa svaret!</button>
+            <div id="riddleAnswerBox" class="riddle-answer-card hidden">
+              <div class="riddle-answer-label">Rätt svar:</div>
+              <div id="riddleAnswerText" class="riddle-answer-val">En snöflinga!</div>
+            </div>
+          </div>
+
+          <!-- 30-Second Movement Timer Section -->
+          <div id="timerSection" class="timer-panel hidden">
+            <div class="timer-controls-row">
+              <div class="timer-btn-group">
+                <button id="timerStartPauseBtn" type="button" class="timer-start-btn">▶️ Starta</button>
+                <button id="timerResetBtn" type="button" class="timer-reset-btn">🔄 Återställ</button>
+              </div>
+              <div class="timer-readout">
+                <span id="timerDisplay">30</span><small>s</small>
+              </div>
+            </div>
+            <div class="timer-track">
+              <div id="timerProgressBar" class="timer-fill"></div>
+            </div>
+            <p id="timerStatusText" class="timer-status-msg">Gör er redo att röra på er i 30 sekunder!</p>
+          </div>
+        </div>
+
+        <!-- Direct Inline Edit Container (Toggled by "✏️ Ändra text") -->
+        <div id="modalInlineEditContainer" class="inline-edit-panel hidden">
+          <div class="inline-edit-grid-top">
+            <div>
+              <label for="inlineEmojiInput" class="inline-lbl">Emoji</label>
+              <input id="inlineEmojiInput" type="text" maxlength="6" class="inline-inp" style="text-align: center; font-size: 1.25rem;" />
+            </div>
+            <div>
+              <label for="inlineCategoryInput" class="inline-lbl">Rubrik / Kategori</label>
+              <input id="inlineCategoryInput" type="text" class="inline-inp" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inlineTextInput" class="inline-lbl">Dagens text på TV:n</label>
+            <textarea id="inlineTextInput" rows="3" class="inline-txt" placeholder="Skriv egen text för denna dag..."></textarea>
+          </div>
+
+          <div class="inline-edit-grid-bottom">
+            <div>
+              <label for="inlineAnswerInput" class="inline-lbl">Svar på gåta (valfritt)</label>
+              <input id="inlineAnswerInput" type="text" class="inline-inp" placeholder="t.ex. En snöflinga!" />
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <label class="inline-chk-box" style="width: 100%;">
+                <input id="inlineTimerCheckbox" type="checkbox" />
+                <span>⏱️ 30-sekunders timer</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="inline-edit-btns">
+            <button id="inlineCancelBtn" type="button" class="btn-inline-cancel">Avbryt</button>
+            <button id="inlineSaveBtn" type="button" class="btn-inline-save">💾 Spara ändring</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-modal-footer">
+        <button id="closeModalBtn" type="button" class="btn-close-door">✨ Stäng luckan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FULL EDUCATOR SETTINGS MODAL ("⚙️ Redigera")                            -->
+  <!-- ======================================================================= -->
+  <div id="editorModal" class="modal-backdrop editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="editor-card">
+      <div class="editor-header">
+        <div>
+          <h2 id="editorModalTitle">⚙️ Redigera Julkalendern – Välj valfri dag att ändra</h2>
+          <p>Alla 24 förslag finns klara – ändra bara de dagar du vill anpassa.</p>
+        </div>
+        <button id="closeEditorBtn" type="button" class="btn-close-x">✕ Stäng</button>
+      </div>
+
+      <div class="editor-body">
+        <div class="editor-panel">
+          <div class="editor-row-2">
+            <div>
+              <label for="titleInput" class="field-label">Rubrik högst upp på TV:n</label>
+              <input id="titleInput" type="text" class="editor-input" placeholder="Fritids Julkalender" />
+            </div>
+            <div>
+              <label for="yearInput" class="field-label">Årtal under rubriken</label>
+              <input id="yearInput" type="text" class="editor-input" placeholder="2026" />
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Spara &amp; återställ</span>
+            <div class="bulk-actions">
+              <button id="editorDownloadBtn" type="button" class="btn-bulk-green">📥 Ladda ner färdig HTML-fil</button>
+              <button id="restoreDefaultsBtn" type="button" class="btn-bulk-red">🔄 Återställ originaltexter</button>
+            </div>
+          </div>
+
+          <div id="editorFeedbackBar" class="feedback-bar hidden">
+            <span id="editorFeedbackText">Är du säker?</span>
+            <div id="editorConfirmActions" class="confirm-btns">
+              <button id="editorConfirmYes" type="button" class="btn-yes">Ja</button>
+              <button id="editorConfirmNo" type="button" class="btn-no">Avbryt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-panel">
+          <div>
+            <label for="doorSelect" class="field-label">Välj dag (1–24) att ändra</label>
+            <select id="doorSelect" class="editor-select"></select>
+          </div>
+
+          <div class="editor-row-3">
+            <div>
+              <label for="editEmojiInput" class="field-label">Emoji</label>
+              <input id="editEmojiInput" type="text" maxlength="6" class="editor-input" style="text-align: center; font-size: 1.35rem;" />
+            </div>
+            <div>
+              <label for="editCategoryInput" class="field-label">Kategori / Titel</label>
+              <input id="editCategoryInput" type="text" class="editor-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="editTextInput" class="field-label">Text som visas på TV:n</label>
+            <textarea id="editTextInput" rows="3" class="editor-textarea"></textarea>
+          </div>
+
+          <div class="editor-row-2">
+            <div>
+              <label for="editAnswerInput" class="field-label">Svar på gåta (valfritt)</label>
+              <input id="editAnswerInput" type="text" class="editor-input" placeholder="t.ex. En snöflinga!" />
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <label class="checkbox-card" style="width: 100%;">
+                <input id="editTimerCheckbox" type="checkbox" />
+                <span>⏱️ Visa 30-sekunders rörelsetimer</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <span id="saveStatusBadge" class="save-badge">✓ Allt är sparat</span>
+        <button id="saveAndCloseEditorBtn" type="button" class="btn-save-close">💾 Spara &amp; Stäng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded JSON snapshot baked into downloaded standalone HTML copies -->
+  <script id="embeddedConfig" type="application/json">{"instanceId":"default"}</script>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: SAFE STORAGE, LUSH CELESTA/HARP/STRINGS AUDIO & UI LOGIC    -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. 100% SAFE STORAGE HELPER WITH IN-MEMORY FALLBACK (FOR file:// & IPAD)
+      // -----------------------------------------------------------------------
+      const memoryStorage = {};
+
+      function safeGetStorage(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (err) {}
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+
+      function safeSetStorage(key, value) {
+        memoryStorage[key] = value;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (err) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. COMPLETE SWEDISH CONTENT FOR ALL 24 DAYS (FÖRSKOLEKLASS – ÅK 2)
+      // -----------------------------------------------------------------------
+      const DEFAULT_TITLE = 'Fritids Julkalender';
+      const DEFAULT_YEAR = '2026';
+
+      const DEFAULT_DOORS = [
+        { day: 1, category: '⭐ Start', emoji: '🎅', text: 'Hej kompisar! Jag är er Nisse och har flyttat in på fritids! Kan ni hitta min lilla dörr i rummet utan att röra den?', answer: '', hasTimer: false },
+        { day: 2, category: '❓ Julgåta', emoji: '❄️', text: 'Jag är vit och kall, faller tyst från himlen och smälter i din varma hand. Vad är jag?', answer: 'En snöflinga!', hasTimer: false },
+        { day: 3, category: '🏃 Rörelsepaus', emoji: '🦌', text: 'Rörelsepaus! Ställ er upp och hoppa som glada renar runt hela rummet i 30 sekunder!', answer: '', hasTimer: true },
+        { day: 4, category: '💛 Snällhetsuppdrag', emoji: '💛', text: 'Ge en komplimang eller ett snällt ord till minst två kompisar på fritids idag!', answer: '', hasTimer: false },
+        { day: 5, category: '🎅 Nisses uppdrag', emoji: '🎅', text: 'Busiga Nisse har gömt ett rött föremål någonstans i rummet! Samarbeta och leta med ögonen!', answer: '', hasTimer: false },
+        { day: 6, category: '❓ Julgåta', emoji: '⛄', text: 'Jag har en morot till näsa, två kolbitar till ögon och en halsduk runt halsen, men jag fryser aldrig. Vem är jag?', answer: 'En snögubbe!', hasTimer: false },
+        { day: 7, category: '🎶 Sångutmaning', emoji: '🎶', text: 'Vi sjunger "Bjällerklang" eller "Hej tomtegubbar" tillsammans så högt och glatt vi kan!', answer: '', hasTimer: false },
+        { day: 8, category: '🏃 Rörelsepaus', emoji: '🎅', text: 'Smyg runt i rummet som tysta små tomtar på tå i 30 sekunder utan att göra ett enda ljud!', answer: '', hasTimer: true },
+        { day: 9, category: '❓ Julgåta', emoji: '🕯️', text: 'Jag lyser i fönstret i december, har sju armar men inga händer. Vad är jag?', answer: 'En adventsljusstake!', hasTimer: false },
+        { day: 10, category: '🎨 Pyssel & Skapande', emoji: '🎨', text: 'Rita eller bygg din egen dröm-pepparkaksgubbe! Vilka knappar och färger har den?', answer: '', hasTimer: false },
+        { day: 11, category: '💛 Snällhetsuppdrag', emoji: '💛', text: 'Bjud in någon som leker ensam att vara med i din lek eller ditt spel idag!', answer: '', hasTimer: false },
+        { day: 12, category: '🎅 Nisses uppdrag', emoji: '🎅', text: 'Nisse älskar ordning inför Lucia! Hjälp till att städa undan och göra extra fint på fritids idag.', answer: '', hasTimer: false },
+        { day: 13, category: '🕯️ Lucia-special', emoji: '🕯️', text: 'Glad Lucia! Idag firar vi med ljus, lussekatter och luciasånger. Vilken sång gillar du bäst?', answer: '', hasTimer: false },
+        { day: 14, category: '❓ Julgåta', emoji: '🍪', text: 'Jag är brun, platt och krispig, luktar kanel och ingefära och brukar ha glasyr på mig. Vad är jag?', answer: 'En pepparkaka!', hasTimer: false },
+        { day: 15, category: '🏃 Rörelsepaus', emoji: '🕺', text: 'Dansstopp med julmusik! Dansa som en tokig tomte och frys som en isstaty när musiken stannar!', answer: '', hasTimer: true },
+        { day: 16, category: '🎅 Nisses uppdrag', emoji: '🧤', text: 'Nisse har tappat bort sina vantar i fantasin! Kan hela gruppen hitta 5 saker som är mjuka och varma?', answer: '', hasTimer: false },
+        { day: 17, category: '❓ Julgåta', emoji: '🎅', text: 'Jag har en röd luva, långt vitt skägg och kommer med säcken full på julafton. Vem är jag?', answer: 'Jultomten!', hasTimer: false },
+        { day: 18, category: '💛 Snällhetsuppdrag', emoji: '😊', text: 'Säg "Tack!" till en vuxen på skolan eller i matsalen och ge ett stort leende!', answer: '', hasTimer: false },
+        { day: 19, category: '🎲 Grupplek', emoji: '🎲', text: 'Julcharader! En person härmar något juligt (t.ex. slå in paket eller åka skidor) och de andra gissar!', answer: '', hasTimer: false },
+        { day: 20, category: '❓ Julgåta', emoji: '🎄', text: 'Jag står grön inne i vardagsrummet, har kulor och glitter men inga fötter. Vad är jag?', answer: 'En julgran!', hasTimer: false },
+        { day: 21, category: '🏃 Rörelsepaus', emoji: '❄️', text: 'Snöbollskrig på låtsas! Forma osynliga snöbollar och kasta i slow-motion i 30 sekunder!', answer: '', hasTimer: true },
+        { day: 22, category: '🎅 Nisses uppdrag', emoji: '🎅', text: 'Nisse undrar: Vad är det bästa med vintern och jullovet? Berätta för kompisen bredvid dig!', answer: '', hasTimer: false },
+        { day: 23, category: '❓ Julgåta', emoji: '🎁', text: 'Jag har snöre och fint papper runt mig och man får inte öppna mig förrän på julafton. Vad är jag?', answer: 'En julklapp!', hasTimer: false },
+        { day: 24, category: '🎄 Julafton', emoji: '🎄', text: 'GOD JUL! Nisse tackar för alla roliga dagar tillsammans och önskar er ett magiskt jullov!', answer: '', hasTimer: false }
+      ];
+
+      const DOOR_THEMES = [
+        'theme-red', 'theme-green', 'theme-blue', 'theme-ginger',
+        'theme-green', 'theme-red', 'theme-ginger', 'theme-blue',
+        'theme-blue', 'theme-ginger', 'theme-red', 'theme-green',
+        'theme-gold', 'theme-red', 'theme-green', 'theme-ginger',
+        'theme-ginger', 'theme-blue', 'theme-red', 'theme-green',
+        'theme-green', 'theme-red', 'theme-blue', 'theme-gold'
+      ];
+
+      const CORNER_ORNAMENTS = ['❄️', '⭐', '🎄', '🔔', '🍬', '✨'];
+
+      // -----------------------------------------------------------------------
+      // 3. STATE MANAGEMENT
+      // -----------------------------------------------------------------------
+      let instanceId = 'default';
+      const BASE_STORAGE_KEY = 'fritids_julkalender_2026_final';
+
+      let state = {
+        title: DEFAULT_TITLE,
+        year: DEFAULT_YEAR,
+        sfxEnabled: true,
+        musicEnabled: true,
+        melodyMode: 'stillanatt',
+        musicVolume: 55,
+        doors: JSON.parse(JSON.stringify(DEFAULT_DOORS))
+      };
+
+      let activeModalDay = null;
+      let isInlineEditing = false;
+      let timerInterval = null;
+      let timerRunning = false;
+      let timerSecondsLeft = 30;
+      let pendingConfirmAction = null;
+
+      function getStorageKey() {
+        return instanceId === 'default' ? BASE_STORAGE_KEY : BASE_STORAGE_KEY + '_' + instanceId;
+      }
+
+      function applySnapshot(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+        if (typeof parsed.title === 'string' && parsed.title.trim()) state.title = parsed.title;
+        if (typeof parsed.year === 'string' && parsed.year.trim()) state.year = parsed.year;
+        if (typeof parsed.sfxEnabled === 'boolean') state.sfxEnabled = parsed.sfxEnabled;
+        if (typeof parsed.musicEnabled === 'boolean') state.musicEnabled = parsed.musicEnabled;
+        const validModes = ['stillanatt', 'tusen', 'glans', 'bjallerklang', 'tomtegubbar', 'julmix'];
+        if (validModes.includes(parsed.melodyMode)) state.melodyMode = parsed.melodyMode;
+        if (typeof parsed.musicVolume === 'number') state.musicVolume = Math.max(0, Math.min(100, parsed.musicVolume));
+        if (Array.isArray(parsed.doors) && parsed.doors.length === 24) {
+          state.doors = parsed.doors;
+        }
+      }
+
+      function loadState() {
+        try {
+          const embeddedEl = document.getElementById('embeddedConfig');
+          let embeddedData = null;
+          if (embeddedEl && embeddedEl.textContent.trim()) {
+            embeddedData = JSON.parse(embeddedEl.textContent.trim());
+            if (embeddedData && typeof embeddedData.instanceId === 'string') {
+              instanceId = embeddedData.instanceId;
+            }
+          }
+
+          const saved = safeGetStorage(getStorageKey());
+          if (saved) {
+            applySnapshot(JSON.parse(saved));
+          } else if (embeddedData) {
+            applySnapshot(embeddedData);
+          }
+        } catch (err) {}
+      }
+
+      function saveState() {
+        try {
+          safeSetStorage(getStorageKey(), JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. LUSH MULTI-LAYERED CHRISTMAS AUDIO ENGINE (CELESTA + HARP + STRINGS)
+      // -----------------------------------------------------------------------
+      let audioCtx = null;
+      let musicMasterGain = null;
+      let musicDuckGain = null;
+      let musicMelodyGain = null;
+      let sleighNoiseBuffer = null;
+
+      const NOTE_FREQ = {
+        R: 0,
+        G2: 98.00, A2: 110.00, B2: 123.47,
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, 'F#3': 185.00, G3: 196.00, A3: 220.00, Bb3: 233.08, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, 'F#4': 369.99, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, 'F#5': 739.99, G5: 783.99, A5: 880.00
+      };
+
+      // 1. Stilla natt (Silent Night) – Lush 6/8 Celesta + Harp Arpeggio + Warm Strings
+      const MELODY_STILLA_NATT = {
+        beatSec: 0.56,
+        notes: [
+          { m: 'G4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'G3', 'C4'], arp: ['C3', 'G3', 'C4'], d: 3.0 },
+
+          { m: 'G4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'G3', 'C4'], arp: ['C3', 'G3', 'C4'], d: 3.0 },
+
+          { m: 'D5', c: ['G2', 'G3', 'B3'], arp: ['G2', 'D3', 'G3', 'B3'], d: 2.0 },
+          { m: 'D5', d: 1.0 },
+          { m: 'B4', c: ['G2', 'G3', 'D4'], arp: ['G2', 'D3', 'G3'], d: 3.0 },
+
+          { m: 'C5', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 2.0 },
+          { m: 'C5', d: 1.0 },
+          { m: 'G4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4'], d: 3.0 },
+
+          { m: 'A4', c: ['F3', 'C4', 'F4'], arp: ['F3', 'A3', 'C4', 'F4'], d: 2.0 },
+          { m: 'A4', d: 1.0 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4'], d: 1.5 },
+          { m: 'B4', d: 0.5 },
+          { m: 'A4', d: 1.0 },
+
+          { m: 'G4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'G3', 'C4'], arp: ['C3', 'G3', 'C4'], d: 3.0 },
+
+          { m: 'A4', c: ['F3', 'C4', 'F4'], arp: ['F3', 'A3', 'C4', 'F4'], d: 2.0 },
+          { m: 'A4', d: 1.0 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4'], d: 1.5 },
+          { m: 'B4', d: 0.5 },
+          { m: 'A4', d: 1.0 },
+
+          { m: 'G4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'G3', 'C4'], arp: ['C3', 'G3', 'C4'], d: 3.0 },
+
+          { m: 'D5', c: ['G2', 'G3', 'B3'], arp: ['G2', 'D3', 'G3', 'B3'], d: 2.0 },
+          { m: 'D5', d: 1.0 },
+          { m: 'F5', c: ['G2', 'G3', 'D4'], arp: ['G2', 'D3', 'B3', 'D4'], d: 1.5 },
+          { m: 'D5', d: 0.5 },
+          { m: 'B4', d: 1.0 },
+
+          { m: 'C5', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 3.0 },
+          { m: 'E5', c: ['C3', 'G3', 'C4'], arp: ['C3', 'G3', 'E4', 'G4'], d: 3.0 },
+
+          { m: 'C5', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4'], d: 1.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'E4', d: 1.0 },
+          { m: 'G4', c: ['G2', 'G3', 'B3'], arp: ['G2', 'D3', 'G3', 'B3'], d: 1.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'D4', d: 1.0 },
+          { m: 'C4', c: ['C3', 'G3', 'E4'], arp: ['C3', 'G3', 'C4', 'E4'], d: 4.5 },
+          { m: 'R', d: 1.5 }
+        ]
+      };
+
+      // 2. Nu tändas tusen juleljus
+      const MELODY_TUSEN = {
+        beatSec: 0.68,
+        notes: [
+          { m: 'C4', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4'], d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'A4', c: ['F3', 'A3', 'C4'], arp: ['F3', 'C4', 'F4'], d: 1.0 },
+          { m: 'G4', d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.0 },
+          { m: 'C4', d: 1.0 },
+          { m: 'C4', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'Bb3'], arp: ['C3', 'G3', 'Bb3'], d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'Bb4', c: ['Bb2', 'D3', 'F3'], arp: ['Bb2', 'F3', 'Bb3'], d: 1.0 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'A4', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4'], d: 1.5 },
+          { m: 'R', d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], arp: ['F3', 'C4', 'F4'], d: 0.5 },
+          { m: 'C5', d: 0.5 },
+          { m: 'D5', d: 0.5 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4'], d: 1.0 },
+          { m: 'Bb4', c: ['Bb2', 'D3', 'F3'], d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.0 },
+          { m: 'A4', d: 1.0 },
+          { m: 'Bb4', c: ['Bb2', 'D3', 'F3'], arp: ['Bb2', 'F3', 'D4'], d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'Bb3'], arp: ['C3', 'G3', 'Bb3'], d: 1.0 },
+          { m: 'E4', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4', 'F4'], d: 2.5 },
+          { m: 'R', d: 1.2 }
+        ]
+      };
+
+      // 3. Gläns över sjö och strand
+      const MELODY_GLANS = {
+        beatSec: 0.58,
+        notes: [
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.5 },
+          { m: 'D4', d: 0.5 },
+          { m: 'C4', d: 1.0 },
+          { m: 'D4', c: ['G3', 'B3', 'D4'], arp: ['G2', 'D3', 'G3'], d: 1.0 },
+          { m: 'E4', d: 1.0 },
+          { m: 'G4', d: 1.0 },
+          { m: 'F4', c: ['D3', 'F3', 'A3'], arp: ['D3', 'A3', 'D4'], d: 1.5 },
+          { m: 'E4', d: 0.5 },
+          { m: 'D4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'E4'], d: 2.0 },
+          { m: 'C4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.5 },
+          { m: 'D4', d: 0.5 },
+          { m: 'C4', d: 1.0 },
+          { m: 'D4', c: ['A2', 'C3', 'E3'], arp: ['A2', 'E3', 'A3'], d: 1.0 },
+          { m: 'E4', d: 1.0 },
+          { m: 'G4', d: 1.0 },
+          { m: 'A4', c: ['D3', 'F#3', 'A3'], arp: ['D3', 'A3', 'D4'], d: 1.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'F#4', d: 1.0 },
+          { m: 'G4', c: ['G3', 'B3', 'D4'], arp: ['G2', 'D3', 'G3', 'B3'], d: 2.5 },
+          { m: 'R', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'Bb3'], arp: ['C3', 'G3', 'Bb3'], d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', d: 1.0 },
+          { m: 'F4', c: ['D3', 'F3', 'A3'], arp: ['D3', 'A3', 'D4'], d: 1.0 },
+          { m: 'E4', d: 1.0 },
+          { m: 'D4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'E4', d: 1.0 },
+          { m: 'D4', c: ['G3', 'B3', 'F4'], d: 1.0 },
+          { m: 'C4', d: 1.0 },
+          { m: 'D4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], d: 1.0 },
+          { m: 'D4', d: 0.5 },
+          { m: 'C4', d: 0.5 },
+          { m: 'D4', d: 1.0 },
+          { m: 'E4', c: ['D3', 'F3', 'A3'], d: 1.0 },
+          { m: 'G4', d: 1.0 },
+          { m: 'F4', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'E4'], d: 1.5 },
+          { m: 'D4', d: 0.5 },
+          { m: 'C4', d: 1.0 },
+          { m: 'D4', c: ['G3', 'B3', 'F4'], d: 1.5 },
+          { m: 'B3', d: 0.5 },
+          { m: 'C4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4', 'E4'], d: 3.0 },
+          { m: 'R', d: 1.2 }
+        ]
+      };
+
+      // 4. Bjällerklang (Jingle Bells)
+      const MELODY_BJALLERKLANG = {
+        beatSec: 0.46,
+        notes: [
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], bell: 'strong', d: 2.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4'], bell: 'strong', d: 2.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'G4', bell: 'soft', d: 1.0 },
+          { m: 'C4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.5 },
+          { m: 'D4', d: 0.5 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'E4'], bell: 'strong', d: 3.5 },
+          { m: 'R', bell: 'soft', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.0 },
+          { m: 'F4', bell: 'soft', d: 1.0 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'F4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', d: 0.5 },
+          { m: 'E4', d: 0.5 },
+          { m: 'E4', c: ['D3', 'F#3', 'A3'], bell: 'strong', d: 1.0 },
+          { m: 'D4', bell: 'soft', d: 1.0 },
+          { m: 'D4', c: ['D3', 'F#3', 'A3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'D4', c: ['G3', 'B3', 'D4'], bell: 'strong', d: 2.0 },
+          { m: 'G4', bell: 'strong', d: 2.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 2.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 2.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'G4', bell: 'soft', d: 1.0 },
+          { m: 'C4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.5 },
+          { m: 'D4', d: 0.5 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 3.5 },
+          { m: 'R', bell: 'soft', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.0 },
+          { m: 'F4', bell: 'soft', d: 1.0 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'F4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'E4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 1.0 },
+          { m: 'E4', d: 0.5 },
+          { m: 'E4', d: 0.5 },
+          { m: 'G4', c: ['G3', 'B3', 'F4'], bell: 'strong', d: 1.0 },
+          { m: 'G4', bell: 'soft', d: 1.0 },
+          { m: 'F4', c: ['G3', 'B3', 'F4'], bell: 'strong', d: 1.0 },
+          { m: 'D4', bell: 'soft', d: 1.0 },
+          { m: 'C4', c: ['C3', 'E3', 'G3'], arp: ['C3', 'G3', 'C4', 'E4'], bell: 'strong', d: 3.5 },
+          { m: 'R', d: 1.5 }
+        ]
+      };
+
+      // 5. Hej tomtegubbar
+      const MELODY_TOMTEGUBBAR = {
+        beatSec: 0.48,
+        notes: [
+          { m: 'C4', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'F4', bell: 'soft', d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.0 },
+          { m: 'A4', d: 0.5 },
+          { m: 'F4', bell: 'soft', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'G3'], bell: 'strong', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'Bb4', bell: 'soft', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'A4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'C4', bell: 'soft', d: 1.0 },
+          { m: 'C4', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 0.5 },
+          { m: 'F4', d: 0.5 },
+          { m: 'F4', bell: 'soft', d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.0 },
+          { m: 'A4', d: 0.5 },
+          { m: 'F4', bell: 'soft', d: 0.5 },
+          { m: 'G4', c: ['C3', 'E3', 'Bb3'], bell: 'strong', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'Bb4', bell: 'soft', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'A4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 0.5 },
+          { m: 'G4', d: 0.5 },
+          { m: 'F4', bell: 'strong', d: 1.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'C5', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 1.0 },
+          { m: 'A4', d: 0.5 },
+          { m: 'F4', bell: 'soft', d: 1.0 },
+          { m: 'G4', d: 0.5 },
+          { m: 'Bb4', c: ['C3', 'E3', 'Bb3'], bell: 'strong', d: 1.0 },
+          { m: 'G4', d: 0.5 },
+          { m: 'E4', bell: 'soft', d: 1.0 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], bell: 'strong', d: 0.5 },
+          { m: 'A4', d: 0.5 },
+          { m: 'G4', bell: 'soft', d: 0.5 },
+          { m: 'E4', d: 0.5 },
+          { m: 'F4', c: ['F3', 'A3', 'C4'], arp: ['F3', 'A3', 'C4', 'F4'], bell: 'strong', d: 2.5 },
+          { m: 'R', d: 1.5 }
+        ]
+      };
+
+      const SONG_CATALOG = {
+        stillanatt: MELODY_STILLA_NATT,
+        tusen: MELODY_TUSEN,
+        glans: MELODY_GLANS,
+        bjallerklang: MELODY_BJALLERKLANG,
+        tomtegubbar: MELODY_TOMTEGUBBAR
+      };
+
+      const JULMIX_ROTATION = ['stillanatt', 'tusen', 'glans', 'bjallerklang', 'tomtegubbar'];
+
+      let schedulerTimer = null;
+      let nextNoteTime = 0;
+      let currentNoteIndex = 0;
+      let currentSongKey = 'stillanatt';
+
+      function initAudioGraph() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            audioCtx = new AudioContextClass();
+
+            musicMelodyGain = audioCtx.createGain();
+            musicDuckGain = audioCtx.createGain();
+            musicMasterGain = audioCtx.createGain();
+
+            musicMelodyGain.gain.value = state.musicEnabled ? 1.0 : 0.0;
+            musicDuckGain.gain.value = 1.0;
+            musicMasterGain.gain.value = (state.musicVolume / 100) * 0.36;
+
+            musicMelodyGain.connect(musicDuckGain);
+            musicDuckGain.connect(musicMasterGain);
+            musicMasterGain.connect(audioCtx.destination);
+
+            const sampleRate = audioCtx.sampleRate;
+            const length = Math.floor(sampleRate * 0.14);
+            sleighNoiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
+            const data = sleighNoiseBuffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleRate * 0.035));
+            }
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // Warm Low-Pass Filtered String Choir Pad
+      function schedulePadChord(noteNames, startTime, durationSec) {
+        try {
+          if (!audioCtx || !musicMelodyGain || !Array.isArray(noteNames)) return;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(510, startTime);
+
+          const chordGain = audioCtx.createGain();
+          const hold = Math.max(1.1, durationSec * 2.3);
+
+          chordGain.gain.setValueAtTime(0.0001, startTime);
+          chordGain.gain.linearRampToValueAtTime(0.115, startTime + 0.18);
+          chordGain.gain.exponentialRampToValueAtTime(0.0001, startTime + hold);
+
+          filter.connect(chordGain);
+          chordGain.connect(musicMelodyGain);
+
+          noteNames.forEach(function (name, idx) {
+            const freq = NOTE_FREQ[name];
+            if (!freq) return;
+            const osc = audioCtx.createOscillator();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+            osc.detune.setValueAtTime((idx - 1) * 5, startTime);
+            osc.connect(filter);
+            osc.start(startTime);
+            osc.stop(startTime + hold + 0.08);
+          });
+        } catch (err) {}
+      }
+
+      // Gentle Rippling Christmas Harp Arpeggio
+      function scheduleHarpArpeggio(noteNames, startTime) {
+        try {
+          if (!audioCtx || !musicMelodyGain || !Array.isArray(noteNames)) return;
+          noteNames.forEach(function (name, idx) {
+            const freq = NOTE_FREQ[name];
+            if (!freq) return;
+            const t = startTime + idx * 0.095;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.075, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+
+            osc.connect(gain);
+            gain.connect(musicMelodyGain);
+            osc.start(t);
+            osc.stop(t + 1.2);
+          });
+        } catch (err) {}
+      }
+
+      function scheduleSleighBell(startTime, strong) {
+        try {
+          if (!audioCtx || !musicMelodyGain) return;
+          const level = strong ? 0.025 : 0.013;
+          const bellFreqs = [2637, 3520, 4698];
+
+          bellFreqs.forEach(function (f, idx) {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f + idx * 19, startTime);
+
+            g.gain.setValueAtTime(0.0001, startTime);
+            g.gain.linearRampToValueAtTime(level / (idx + 1.2), startTime + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.11);
+
+            osc.connect(g);
+            g.connect(musicMelodyGain);
+            osc.start(startTime);
+            osc.stop(startTime + 0.13);
+          });
+
+          if (sleighNoiseBuffer) {
+            const src = audioCtx.createBufferSource();
+            src.buffer = sleighNoiseBuffer;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(5500, startTime);
+
+            const ng = audioCtx.createGain();
+            ng.gain.setValueAtTime(level * 0.85, startTime);
+            ng.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.12);
+
+            src.connect(hp);
+            hp.connect(ng);
+            ng.connect(musicMelodyGain);
+            src.start(startTime);
+          }
+        } catch (err) {}
+      }
+
+      // Expressive 3-Partial Celesta / Music Box Bell Tone
+      function scheduleCelestaNote(freq, startTime, durationSec) {
+        try {
+          if (!audioCtx || !musicMelodyGain || !freq) return;
+
+          const fundOsc = audioCtx.createOscillator();
+          const octaveOsc = audioCtx.createOscillator();
+          const chimeOsc = audioCtx.createOscillator();
+
+          const fundGain = audioCtx.createGain();
+          const octaveGain = audioCtx.createGain();
+          const chimeGain = audioCtx.createGain();
+
+          fundOsc.type = 'sine';
+          fundOsc.frequency.setValueAtTime(freq, startTime);
+
+          octaveOsc.type = 'sine';
+          octaveOsc.frequency.setValueAtTime(freq * 2, startTime);
+
+          chimeOsc.type = 'sine';
+          chimeOsc.frequency.setValueAtTime(freq * 3, startTime);
+
+          const decay = Math.max(0.95, Math.min(durationSec * 1.55, 2.5));
+
+          fundGain.gain.setValueAtTime(0.0001, startTime);
+          fundGain.gain.linearRampToValueAtTime(0.24, startTime + 0.016);
+          fundGain.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
+
+          octaveGain.gain.setValueAtTime(0.0001, startTime);
+          octaveGain.gain.linearRampToValueAtTime(0.065, startTime + 0.012);
+          octaveGain.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(decay * 0.45, 0.72));
+
+          chimeGain.gain.setValueAtTime(0.0001, startTime);
+          chimeGain.gain.linearRampToValueAtTime(0.018, startTime + 0.006);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
+
+          fundOsc.connect(fundGain);
+          octaveOsc.connect(octaveGain);
+          chimeOsc.connect(chimeGain);
+
+          fundGain.connect(musicMelodyGain);
+          octaveGain.connect(musicMelodyGain);
+          chimeGain.connect(musicMelodyGain);
+
+          fundOsc.start(startTime);
+          octaveOsc.start(startTime);
+          chimeOsc.start(startTime);
+
+          fundOsc.stop(startTime + decay + 0.06);
+          octaveOsc.stop(startTime + decay + 0.06);
+          chimeOsc.stop(startTime + 0.25);
+        } catch (err) {}
+      }
+
+      function getActiveSongObject() {
+        return SONG_CATALOG[currentSongKey] || MELODY_STILLA_NATT;
+      }
+
+      function musicLookaheadScheduler() {
+        try {
+          if (!audioCtx || !state.musicEnabled || audioCtx.state !== 'running') return;
+          const lookaheadSec = 0.28;
+          while (nextNoteTime < audioCtx.currentTime + lookaheadSec) {
+            const song = getActiveSongObject();
+            const step = song.notes[currentNoteIndex];
+            const durSec = step.d * song.beatSec;
+
+            if (step.m && NOTE_FREQ[step.m]) {
+              scheduleCelestaNote(NOTE_FREQ[step.m], nextNoteTime, durSec);
+            }
+            if (step.c) {
+              schedulePadChord(step.c, nextNoteTime, durSec);
+            }
+            if (step.arp) {
+              scheduleHarpArpeggio(step.arp, nextNoteTime);
+            }
+            if (step.bell) {
+              scheduleSleighBell(nextNoteTime, step.bell === 'strong');
+            }
+
+            nextNoteTime += durSec;
+            currentNoteIndex += 1;
+
+            if (currentNoteIndex >= song.notes.length) {
+              currentNoteIndex = 0;
+              if (state.melodyMode === 'julmix') {
+                const idx = JULMIX_ROTATION.indexOf(currentSongKey);
+                currentSongKey = JULMIX_ROTATION[(idx + 1) % JULMIX_ROTATION.length];
+              } else {
+                currentSongKey = state.melodyMode;
+              }
+            }
+          }
+        } catch (err) {}
+      }
+
+      function beginMusicPlayback() {
+        try {
+          if (!audioCtx || audioCtx.state !== 'running' || !state.musicEnabled) return;
+          if (state.melodyMode !== 'julmix' && SONG_CATALOG[state.melodyMode]) {
+            currentSongKey = state.melodyMode;
+          }
+          if (musicMelodyGain) {
+            const now = audioCtx.currentTime;
+            musicMelodyGain.gain.cancelScheduledValues(now);
+            musicMelodyGain.gain.setValueAtTime(Math.max(0.001, musicMelodyGain.gain.value), now);
+            musicMelodyGain.gain.linearRampToValueAtTime(1.0, now + 0.55);
+          }
+          if (!schedulerTimer) {
+            nextNoteTime = audioCtx.currentTime + 0.08;
+            schedulerTimer = setInterval(musicLookaheadScheduler, 85);
+          } else if (nextNoteTime < audioCtx.currentTime) {
+            nextNoteTime = audioCtx.currentTime + 0.08;
+          }
+          updateMusicUI();
+        } catch (err) {}
+      }
+
+      function startBackgroundMusic(fromUserGesture) {
+        try {
+          if (!state.musicEnabled) {
+            updateMusicUI();
+            return;
+          }
+          const ctx = initAudioGraph();
+          if (!ctx) {
+            updateMusicUI();
+            return;
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().then(function () {
+              if (ctx.state === 'running') {
+                beginMusicPlayback();
+              } else {
+                updateMusicUI();
+              }
+            }).catch(function () {
+              updateMusicUI();
+            });
+          } else if (ctx.state === 'running') {
+            beginMusicPlayback();
+          } else if (fromUserGesture) {
+            updateMusicUI();
+          }
+        } catch (err) {
+          updateMusicUI();
+        }
+      }
+
+      function stopBackgroundMusic() {
+        try {
+          if (schedulerTimer) {
+            clearInterval(schedulerTimer);
+            schedulerTimer = null;
+          }
+          if (audioCtx && musicMelodyGain) {
+            const now = audioCtx.currentTime;
+            musicMelodyGain.gain.cancelScheduledValues(now);
+            musicMelodyGain.gain.setValueAtTime(musicMelodyGain.gain.value, now);
+            musicMelodyGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+          }
+        } catch (err) {}
+        updateMusicUI();
+      }
+
+      function updateClassroomMusicDucking() {
+        try {
+          if (!audioCtx || !musicDuckGain) return;
+          const shouldDuck = activeModalDay !== null || timerRunning || editorModal.classList.contains('is-visible');
+          const targetDuck = shouldDuck ? 0.16 : 1.0;
+          const now = audioCtx.currentTime;
+          musicDuckGain.gain.cancelScheduledValues(now);
+          musicDuckGain.gain.setTargetAtTime(targetDuck, now, 0.25);
+        } catch (err) {}
+      }
+
+      function applyMusicVolumeSlider() {
+        try {
+          if (!audioCtx || !musicMasterGain) return;
+          const targetGain = (state.musicVolume / 100) * 0.36;
+          const now = audioCtx.currentTime;
+          musicMasterGain.gain.cancelScheduledValues(now);
+          musicMasterGain.gain.setTargetAtTime(targetGain, now, 0.08);
+        } catch (err) {}
+      }
+
+      function unlockAudioOnGesture() {
+        try {
+          const ctx = initAudioGraph();
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().then(function () {
+              if (state.musicEnabled) beginMusicPlayback();
+            }).catch(function () {});
+          } else if (ctx && ctx.state === 'running' && state.musicEnabled && !schedulerTimer) {
+            beginMusicPlayback();
+          }
+        } catch (err) {}
+      }
+
+      document.addEventListener('pointerdown', unlockAudioOnGesture, { once: true });
+      document.addEventListener('click', unlockAudioOnGesture, { once: true });
+      document.addEventListener('keydown', unlockAudioOnGesture, { once: true });
+
+      function playSfxTone(freq, startTime, duration, type, volume) {
+        try {
+          if (!state.sfxEnabled) return;
+          const ctx = initAudioGraph();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          const vol = volume || 0.14;
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        } catch (err) {}
+      }
+
+      function playDoorOpenSound() {
+        try {
+          if (!state.sfxEnabled) return;
+          const ctx = initAudioGraph();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+          notes.forEach(function (freq, idx) {
+            playSfxTone(freq, now + idx * 0.075, 0.55, 'sine', 0.14);
+            playSfxTone(freq * 2, now + idx * 0.075, 0.35, 'triangle', 0.04);
+          });
+        } catch (err) {}
+      }
+
+      function playRevealAnswerSound() {
+        try {
+          if (!state.sfxEnabled) return;
+          const ctx = initAudioGraph();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          playSfxTone(587.33, now, 0.16, 'triangle', 0.15);
+          playSfxTone(739.99, now + 0.11, 0.16, 'triangle', 0.15);
+          playSfxTone(880.00, now + 0.22, 0.55, 'sine', 0.17);
+          playSfxTone(1174.66, now + 0.22, 0.55, 'triangle', 0.07);
+        } catch (err) {}
+      }
+
+      function playTickSound(urgent) {
+        try {
+          if (!state.sfxEnabled) return;
+          const ctx = initAudioGraph();
+          if (!ctx) return;
+          playSfxTone(urgent ? 880 : 660, ctx.currentTime, 0.08, 'sine', urgent ? 0.12 : 0.06);
+        } catch (err) {}
+      }
+
+      function playTimerDoneSound() {
+        try {
+          if (!state.sfxEnabled) return;
+          const ctx = initAudioGraph();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const pattern = [
+            { f: 659.25, t: 0.00, d: 0.18 },
+            { f: 659.25, t: 0.20, d: 0.18 },
+            { f: 659.25, t: 0.40, d: 0.34 },
+            { f: 659.25, t: 0.80, d: 0.18 },
+            { f: 659.25, t: 1.00, d: 0.18 },
+            { f: 659.25, t: 1.20, d: 0.34 },
+            { f: 659.25, t: 1.60, d: 0.18 },
+            { f: 783.99, t: 1.80, d: 0.18 },
+            { f: 523.25, t: 2.00, d: 0.22 },
+            { f: 587.33, t: 2.24, d: 0.16 },
+            { f: 659.25, t: 2.42, d: 0.65 }
+          ];
+          pattern.forEach(function (n) {
+            playSfxTone(n.f, now + n.t, n.d + 0.15, 'sine', 0.16);
+            playSfxTone(n.f * 2, now + n.t, n.d, 'triangle', 0.05);
+          });
+        } catch (err) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. TWINKLING STARS & ANIMATED SNOW + CELEBRATION STAR PARTICLE CANVAS
+      // -----------------------------------------------------------------------
+      function createStarfield() {
+        const container = document.getElementById('starfield');
+        if (!container) return;
+        container.innerHTML = '';
+        for (let i = 0; i < 48; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          const size = Math.random() * 2.8 + 1.5;
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          star.style.left = (Math.random() * 100) + '%';
+          star.style.top = (Math.random() * 75) + '%';
+          star.style.setProperty('--dur', (2.2 + Math.random() * 3.5) + 's');
+          star.style.setProperty('--delay', (Math.random() * 3) + 's');
+          container.appendChild(star);
+        }
+      }
+
+      const snowCanvas = document.getElementById('snowCanvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      let snowflakes = [];
+      let burstParticles = [];
+
+      function resizeSnowCanvas() {
+        if (!snowCanvas || !snowCtx) return;
+        const dpr = window.devicePixelRatio || 1;
+        snowCanvas.width = window.innerWidth * dpr;
+        snowCanvas.height = window.innerHeight * dpr;
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(130, Math.floor((window.innerWidth * window.innerHeight) / 12000));
+        while (snowflakes.length < targetCount) {
+          const isForeground = Math.random() < 0.26;
+          snowflakes.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: isForeground ? (Math.random() * 2.5 + 3.4) : (Math.random() * 2.2 + 1.1),
+            speedY: isForeground ? (Math.random() * 0.95 + 0.65) : (Math.random() * 0.65 + 0.28),
+            speedX: (Math.random() - 0.5) * 0.45,
+            wobble: Math.random() * Math.PI * 2,
+            opacity: isForeground ? (Math.random() * 0.32 + 0.45) : (Math.random() * 0.45 + 0.25),
+            isForeground: isForeground
+          });
+        }
+      }
+
+      function spawnCelebrationBurst(originX, originY) {
+        const x = originX || window.innerWidth / 2;
+        const y = originY || window.innerHeight / 2;
+        const colors = ['#fde047', '#ffffff', '#fbbf24', '#f87171', '#34d399', '#93c5fd'];
+
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.3;
+          const velocity = 2.5 + Math.random() * 6.5;
+          burstParticles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * velocity,
+            vy: Math.sin(angle) * velocity - 1.5,
+            size: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            alpha: 1,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.2,
+            isStar: i % 2 === 0
+          });
+        }
+      }
+
+      function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, rotation, color, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.moveTo(0, -outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(Math.cos(rot) * outerR, Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(Math.cos(rot) * innerR, Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateSnow() {
+        if (!snowCtx) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        snowCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          s.wobble += 0.015;
+          s.y += s.speedY;
+          s.x += s.speedX + Math.sin(s.wobble) * 0.28;
+
+          if (s.y > h + 8) {
+            s.y = -8;
+            s.x = Math.random() * w;
+          }
+          if (s.x > w + 8) s.x = -8;
+          if (s.x < -8) s.x = w + 8;
+
+          snowCtx.save();
+          if (s.isForeground) {
+            snowCtx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+            snowCtx.shadowBlur = 6;
+          }
+          snowCtx.beginPath();
+          snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = 'rgba(255, 255, 255, ' + s.opacity + ')';
+          snowCtx.fill();
+          snowCtx.restore();
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.vx *= 0.98;
+          p.rotation += p.rotSpeed;
+          p.alpha -= 0.016;
+
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          if (p.isStar) {
+            drawStarShape(snowCtx, p.x, p.y, 5, p.size, p.size * 0.45, p.rotation, p.color, p.alpha);
+          } else {
+            snowCtx.save();
+            snowCtx.globalAlpha = Math.max(0, p.alpha);
+            snowCtx.fillStyle = p.color;
+            snowCtx.beginPath();
+            snowCtx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+            snowCtx.fill();
+            snowCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(animateSnow);
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. RENDERING THE 24 SQUARE DOORS & HEADER CONTROLS
+      // -----------------------------------------------------------------------
+      const calendarGrid = document.getElementById('calendarGrid');
+      const calendarTitleDisplay = document.getElementById('calendarTitleDisplay');
+      const calendarYearDisplay = document.getElementById('calendarYearDisplay');
+
+      const musicStatusIcon = document.getElementById('musicStatusIcon');
+      const musicStatusText = document.getElementById('musicStatusText');
+      const musicNotesAnim = document.getElementById('musicNotesAnim');
+      const melodySelect = document.getElementById('melodySelect');
+      const musicVolumeSlider = document.getElementById('musicVolumeSlider');
+
+      function updateMusicUI() {
+        const isActuallyPlaying = state.musicEnabled && audioCtx && audioCtx.state === 'running' && schedulerTimer !== null;
+
+        if (!state.musicEnabled) {
+          musicStatusIcon.textContent = '🔇';
+          musicStatusText.textContent = 'Julmusik: Av';
+          musicNotesAnim.classList.add('hidden');
+        } else if (isActuallyPlaying) {
+          musicStatusIcon.textContent = '🎵';
+          musicStatusText.textContent = 'Julmusik: På';
+          musicNotesAnim.classList.remove('hidden');
+        } else {
+          musicStatusIcon.textContent = '🎵';
+          musicStatusText.textContent = 'Julmusik: På';
+          musicNotesAnim.classList.add('hidden');
+        }
+
+        melodySelect.value = state.melodyMode;
+        musicVolumeSlider.value = String(state.musicVolume);
+      }
+
+      function updateHeaderUI() {
+        calendarTitleDisplay.textContent = state.title;
+        calendarYearDisplay.textContent = state.year;
+        document.title = state.title + (state.year ? ' ' + state.year : '');
+
+        const sfxIcon = document.getElementById('sfxIcon');
+        const sfxLabel = document.getElementById('sfxLabel');
+        sfxIcon.textContent = state.sfxEnabled ? '🔔' : '🔕';
+        sfxLabel.textContent = state.sfxEnabled ? 'Ljud: På' : 'Ljud: Av';
+
+        updateMusicUI();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCalendarGrid() {
+        calendarGrid.innerHTML = '';
+
+        state.doors.forEach(function (doorData, index) {
+          const day = doorData.day;
+          const themeClass = DOOR_THEMES[index % DOOR_THEMES.length];
+          const ornament = CORNER_ORNAMENTS[index % CORNER_ORNAMENTS.length];
+          const isSpecialDay = day === 1 || day === 13 || day === 24;
+
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'door-slot' + (isSpecialDay ? ' door-special-halo' : '');
+          slot.setAttribute('aria-label', 'Lucka ' + day);
+          slot.dataset.day = String(day);
+
+          const cleanCat = doorData.category.replace(/^[^\wÅÄÖåäö]+\s*/, '');
+
+          const interior = document.createElement('div');
+          interior.className = 'door-interior';
+          interior.innerHTML =
+            '<span class="door-interior-day">Lucka ' + day + '</span>' +
+            '<span class="door-interior-emoji">' + escapeHtml(doorData.emoji) + '</span>' +
+            '<span class="door-interior-cat">' + escapeHtml(cleanCat) + '</span>';
+
+          const front = document.createElement('div');
+          front.className = 'door-front ' + themeClass;
+
+          const badgeIcon = day === 1 ? '⭐' : (day === 13 ? '🕯️' : (day === 24 ? '🎄' : ornament));
+
+          front.innerHTML =
+            '<span class="door-ornament">' + badgeIcon + '</span>' +
+            '<span class="door-number">' + day + '</span>' +
+            '<span class="door-knob"></span>';
+
+          slot.appendChild(interior);
+          slot.appendChild(front);
+
+          slot.addEventListener('click', function () {
+            handleDoorClick(day, slot);
+          });
+          calendarGrid.appendChild(slot);
+        });
+
+        updateHeaderUI();
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. DOOR CLICK, ACTIVITY MODAL & DIRECT INLINE EDITING
+      // -----------------------------------------------------------------------
+      const doorModal = document.getElementById('doorModal');
+      const modalDoorNumberBadge = document.getElementById('modalDoorNumberBadge');
+      const modalCategoryPill = document.getElementById('modalCategoryPill');
+      const modalEmoji = document.getElementById('modalEmoji');
+      const modalActivityText = document.getElementById('modalActivityText');
+
+      const modalViewContainer = document.getElementById('modalViewContainer');
+      const modalInlineEditContainer = document.getElementById('modalInlineEditContainer');
+      const toggleInlineEditBtn = document.getElementById('toggleInlineEditBtn');
+
+      const inlineEmojiInput = document.getElementById('inlineEmojiInput');
+      const inlineCategoryInput = document.getElementById('inlineCategoryInput');
+      const inlineTextInput = document.getElementById('inlineTextInput');
+      const inlineAnswerInput = document.getElementById('inlineAnswerInput');
+      const inlineTimerCheckbox = document.getElementById('inlineTimerCheckbox');
+
+      const riddleSection = document.getElementById('riddleSection');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const riddleAnswerBox = document.getElementById('riddleAnswerBox');
+      const riddleAnswerText = document.getElementById('riddleAnswerText');
+
+      const timerSection = document.getElementById('timerSection');
+      const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerProgressBar = document.getElementById('timerProgressBar');
+      const timerStatusText = document.getElementById('timerStatusText');
+
+      function handleDoorClick(day, slotEl) {
+        const rect = slotEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        slotEl.classList.add('is-open');
+        playDoorOpenSound();
+        spawnCelebrationBurst(centerX, centerY);
+
+        setTimeout(function () {
+          openDoorModal(day);
+        }, 420);
+      }
+
+      function setInlineEditMode(enabled) {
+        isInlineEditing = enabled;
+        if (enabled) {
+          const doorData = state.doors.find(function (d) { return d.day === activeModalDay; });
+          if (!doorData) return;
+          inlineEmojiInput.value = doorData.emoji;
+          inlineCategoryInput.value = doorData.category;
+          inlineTextInput.value = doorData.text;
+          inlineAnswerInput.value = doorData.answer || '';
+          inlineTimerCheckbox.checked = Boolean(doorData.hasTimer);
+
+          modalViewContainer.classList.add('hidden');
+          modalInlineEditContainer.classList.remove('hidden');
+          toggleInlineEditBtn.textContent = '👀 Förhandsgranska';
+          setTimeout(function () { inlineTextInput.focus(); }, 60);
+        } else {
+          modalInlineEditContainer.classList.add('hidden');
+          modalViewContainer.classList.remove('hidden');
+          toggleInlineEditBtn.textContent = '✏️ Ändra text';
+        }
+      }
+
+      function populateDoorModalContent(day) {
+        const doorData = state.doors.find(function (d) { return d.day === day; });
+        if (!doorData) return;
+
+        modalDoorNumberBadge.textContent = 'Lucka ' + doorData.day;
+        modalCategoryPill.textContent = doorData.category;
+        modalEmoji.textContent = doorData.emoji;
+        modalActivityText.textContent = doorData.text;
+
+        if (doorData.answer && doorData.answer.trim().length > 0) {
+          riddleSection.classList.remove('hidden');
+          revealAnswerBtn.classList.remove('hidden');
+          riddleAnswerBox.classList.add('hidden');
+          riddleAnswerText.textContent = doorData.answer;
+        } else {
+          riddleSection.classList.add('hidden');
+        }
+
+        if (doorData.hasTimer) {
+          timerSection.classList.remove('hidden');
+        } else {
+          timerSection.classList.add('hidden');
+        }
+      }
+
+      function openDoorModal(day) {
+        activeModalDay = day;
+        resetMovementTimerUI();
+        setInlineEditMode(false);
+        populateDoorModalContent(day);
+        doorModal.classList.add('is-visible');
+        updateClassroomMusicDucking();
+      }
+
+      // Close modal AND cleanly shut every door back with zero leftover opened trace
+      function closeDoorModal() {
+        stopMovementTimerInterval();
+        timerRunning = false;
+        isInlineEditing = false;
+        doorModal.classList.remove('is-visible');
+        activeModalDay = null;
+
+        const openSlots = calendarGrid.querySelectorAll('.door-slot.is-open');
+        openSlots.forEach(function (el) {
+          el.classList.remove('is-open');
+        });
+
+        updateClassroomMusicDucking();
+      }
+
+      toggleInlineEditBtn.addEventListener('click', function () {
+        setInlineEditMode(!isInlineEditing);
+      });
+
+      document.getElementById('inlineCancelBtn').addEventListener('click', function () {
+        setInlineEditMode(false);
+      });
+
+      document.getElementById('inlineSaveBtn').addEventListener('click', function () {
+        if (activeModalDay === null) return;
+        const doorData = state.doors.find(function (d) { return d.day === activeModalDay; });
+        if (!doorData) return;
+
+        doorData.emoji = inlineEmojiInput.value.trim() || '🎄';
+        doorData.category = inlineCategoryInput.value.trim() || '🎅 Dagens lucka';
+        doorData.text = inlineTextInput.value.trim() || 'God Jul på Fritids!';
+        doorData.answer = inlineAnswerInput.value.trim();
+        doorData.hasTimer = inlineTimerCheckbox.checked;
+
+        saveState();
+        populateDoorModalContent(activeModalDay);
+        setInlineEditMode(false);
+
+        const currentDay = activeModalDay;
+        renderCalendarGrid();
+        const activeSlot = calendarGrid.querySelector('[data-day="' + currentDay + '"]');
+        if (activeSlot) activeSlot.classList.add('is-open');
+
+        showSaveToast('✅ Lucka ' + currentDay + ' uppdaterad!');
+      });
+
+      revealAnswerBtn.addEventListener('click', function () {
+        revealAnswerBtn.classList.add('hidden');
+        riddleAnswerBox.classList.remove('hidden');
+        playRevealAnswerSound();
+        spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.58);
+      });
+
+      function stopMovementTimerInterval() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetMovementTimerUI() {
+        stopMovementTimerInterval();
+        timerRunning = false;
+        timerSecondsLeft = 30;
+        timerDisplay.textContent = '30';
+        timerProgressBar.style.width = '100%';
+        timerStartPauseBtn.textContent = '▶️ Starta';
+        timerStatusText.textContent = 'Gör er redo att röra på er i 30 sekunder!';
+        updateClassroomMusicDucking();
+      }
+
+      function startOrResumeTimer() {
+        if (timerSecondsLeft <= 0) {
+          timerSecondsLeft = 30;
+          timerDisplay.textContent = '30';
+          timerProgressBar.style.width = '100%';
+        }
+
+        timerRunning = true;
+        timerStartPauseBtn.textContent = '⏸️ Pausa';
+        timerStatusText.textContent = 'Kör igång! Heja, heja! 🎶';
+        playTickSound(false);
+        updateClassroomMusicDucking();
+
+        stopMovementTimerInterval();
+        timerInterval = setInterval(function () {
+          timerSecondsLeft -= 1;
+          if (timerSecondsLeft < 0) timerSecondsLeft = 0;
+
+          timerDisplay.textContent = String(timerSecondsLeft);
+          const pct = (timerSecondsLeft / 30) * 100;
+          timerProgressBar.style.width = pct + '%';
+
+          if (timerSecondsLeft > 0 && timerSecondsLeft <= 5) {
+            playTickSound(true);
+            timerStatusText.textContent = 'Bara ' + timerSecondsLeft + ' sekunder kvar!';
+          } else if (timerSecondsLeft > 5) {
+            playTickSound(false);
+          }
+
+          if (timerSecondsLeft === 0) {
+            stopMovementTimerInterval();
+            timerRunning = false;
+            timerStatusText.textContent = '🎉 Tiden är ute! Superbra jobbat allihopa!';
+            timerStartPauseBtn.textContent = '▶️ Starta igen';
+            playTimerDoneSound();
+            spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.55);
+            updateClassroomMusicDucking();
+          }
+        }, 1000);
+      }
+
+      function pauseTimer() {
+        stopMovementTimerInterval();
+        timerRunning = false;
+        timerStartPauseBtn.textContent = '▶️ Fortsätt';
+        timerStatusText.textContent = 'Pausad vid ' + timerSecondsLeft + ' sekunder.';
+        updateClassroomMusicDucking();
+      }
+
+      timerStartPauseBtn.addEventListener('click', function () {
+        if (timerRunning) pauseTimer();
+        else startOrResumeTimer();
+      });
+
+      timerResetBtn.addEventListener('click', resetMovementTimerUI);
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeDoorModal);
+
+      doorModal.addEventListener('click', function (e) {
+        if (e.target === doorModal) closeDoorModal();
+      });
+
+      // -----------------------------------------------------------------------
+      // 8. HEADER MUSIC, SFX, DOWNLOAD HTML & FULLSCREEN CONTROLS
+      // -----------------------------------------------------------------------
+      document.getElementById('musicToggleBtn').addEventListener('click', function () {
+        const isSuspendedWaiting = state.musicEnabled && (!audioCtx || audioCtx.state !== 'running');
+        if (isSuspendedWaiting) {
+          startBackgroundMusic(true);
+          return;
+        }
+        state.musicEnabled = !state.musicEnabled;
+        saveState();
+        if (state.musicEnabled) startBackgroundMusic(true);
+        else stopBackgroundMusic();
+      });
+
+      melodySelect.addEventListener('change', function () {
+        state.melodyMode = melodySelect.value;
+        saveState();
+
+        currentNoteIndex = 0;
+        if (SONG_CATALOG[state.melodyMode]) {
+          currentSongKey = state.melodyMode;
+        } else {
+          currentSongKey = 'stillanatt';
+        }
+
+        if (audioCtx) nextNoteTime = audioCtx.currentTime + 0.08;
+        if (state.musicEnabled) startBackgroundMusic(true);
+      });
+
+      musicVolumeSlider.addEventListener('input', function () {
+        state.musicVolume = Number(musicVolumeSlider.value);
+        saveState();
+        applyMusicVolumeSlider();
+      });
+
+      document.getElementById('sfxToggleBtn').addEventListener('click', function () {
+        state.sfxEnabled = !state.sfxEnabled;
+        saveState();
+        updateHeaderUI();
+        if (state.sfxEnabled) playTickSound(true);
+      });
+
+      const saveToast = document.getElementById('saveToast');
+      let saveToastTimer = null;
+
+      function showSaveToast(message) {
+        saveToast.textContent = message;
+        saveToast.classList.add('is-shown');
+        if (saveToastTimer) clearTimeout(saveToastTimer);
+        saveToastTimer = setTimeout(function () {
+          saveToast.classList.remove('is-shown');
+        }, 3200);
+      }
+
+      function downloadStandaloneHtml() {
+        try {
+          const snapshot = {
+            instanceId: 'custom_' + Date.now(),
+            title: state.title,
+            year: state.year,
+            sfxEnabled: state.sfxEnabled,
+            musicEnabled: state.musicEnabled,
+            melodyMode: state.melodyMode,
+            musicVolume: state.musicVolume,
+            doors: state.doors
+          };
+
+          const embeddedEl = document.getElementById('embeddedConfig');
+          if (embeddedEl) {
+            embeddedEl.textContent = JSON.stringify(snapshot).replace(/<\/script/gi, '<\\/script');
+          }
+
+          const wasDoorOpen = doorModal.classList.contains('is-visible');
+          const wasEdOpen = editorModal.classList.contains('is-visible');
+          doorModal.classList.remove('is-visible');
+          editorModal.classList.remove('is-visible');
+
+          const openSlots = calendarGrid.querySelectorAll('.door-slot.is-open');
+          openSlots.forEach(function (el) { el.classList.remove('is-open'); });
+
+          const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+          if (wasDoorOpen) doorModal.classList.add('is-visible');
+          if (wasEdOpen) editorModal.classList.add('is-visible');
+
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Fritids_Julkalender_2026.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+          showSaveToast('✅ Sparad som Fritids_Julkalender_2026.html!');
+        } catch (err) {}
+      }
+
+      document.getElementById('saveHtmlBtn').addEventListener('click', downloadStandaloneHtml);
+
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const fullscreenLabel = document.getElementById('fullscreenLabel');
+
+      fullscreenBtn.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          } else {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (err) {}
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        fullscreenLabel.textContent = document.fullscreenElement ? 'Avsluta helskärm' : 'Helskärm';
+      });
+
+      // -----------------------------------------------------------------------
+      // 9. EDUCATOR SETTINGS MODAL ("⚙️ Redigera")
+      // -----------------------------------------------------------------------
+      const editorModal = document.getElementById('editorModal');
+      const titleInput = document.getElementById('titleInput');
+      const yearInput = document.getElementById('yearInput');
+      const doorSelect = document.getElementById('doorSelect');
+      const editEmojiInput = document.getElementById('editEmojiInput');
+      const editCategoryInput = document.getElementById('editCategoryInput');
+      const editTextInput = document.getElementById('editTextInput');
+      const editAnswerInput = document.getElementById('editAnswerInput');
+      const editTimerCheckbox = document.getElementById('editTimerCheckbox');
+      const saveStatusBadge = document.getElementById('saveStatusBadge');
+
+      const editorFeedbackBar = document.getElementById('editorFeedbackBar');
+      const editorFeedbackText = document.getElementById('editorFeedbackText');
+      const editorConfirmActions = document.getElementById('editorConfirmActions');
+
+      function populateDoorSelect() {
+        const currentVal = doorSelect.value || '1';
+        doorSelect.innerHTML = '';
+        state.doors.forEach(function (d) {
+          const opt = document.createElement('option');
+          opt.value = String(d.day);
+          opt.textContent = 'Lucka ' + d.day + ' – ' + d.category + ' (' + d.emoji + ')';
+          doorSelect.appendChild(opt);
+        });
+        doorSelect.value = currentVal;
+      }
+
+      function loadSelectedDoorIntoForm() {
+        const selectedDay = Number(doorSelect.value) || 1;
+        const doorObj = state.doors.find(function (d) { return d.day === selectedDay; });
+        if (!doorObj) return;
+
+        editEmojiInput.value = doorObj.emoji;
+        editCategoryInput.value = doorObj.category;
+        editTextInput.value = doorObj.text;
+        editAnswerInput.value = doorObj.answer || '';
+        editTimerCheckbox.checked = Boolean(doorObj.hasTimer);
+      }
+
+      function autoSaveCurrentDoorEdits() {
+        const selectedDay = Number(doorSelect.value) || 1;
+        const doorObj = state.doors.find(function (d) { return d.day === selectedDay; });
+        if (!doorObj) return;
+
+        doorObj.emoji = editEmojiInput.value.trim() || '🎄';
+        doorObj.category = editCategoryInput.value.trim() || '🎅 Dagens lucka';
+        doorObj.text = editTextInput.value.trim() || 'God Jul på Fritids!';
+        doorObj.answer = editAnswerInput.value.trim();
+        doorObj.hasTimer = editTimerCheckbox.checked;
+
+        saveState();
+        populateDoorSelect();
+        renderCalendarGrid();
+
+        saveStatusBadge.textContent = '✓ Sparat!';
+        setTimeout(function () {
+          saveStatusBadge.textContent = '✓ Allt är sparat';
+        }, 1200);
+      }
+
+      document.getElementById('openEditorBtn').addEventListener('click', function () {
+        titleInput.value = state.title;
+        yearInput.value = state.year;
+        populateDoorSelect();
+        loadSelectedDoorIntoForm();
+        editorFeedbackBar.classList.add('hidden');
+        editorModal.classList.add('is-visible');
+        updateClassroomMusicDucking();
+      });
+
+      function closeEditor() {
+        editorModal.classList.remove('is-visible');
+        renderCalendarGrid();
+        updateClassroomMusicDucking();
+      }
+
+      document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+      document.getElementById('saveAndCloseEditorBtn').addEventListener('click', closeEditor);
+      document.getElementById('editorDownloadBtn').addEventListener('click', downloadStandaloneHtml);
+
+      titleInput.addEventListener('input', function () {
+        state.title = titleInput.value.trim() || DEFAULT_TITLE;
+        saveState();
+        updateHeaderUI();
+      });
+
+      yearInput.addEventListener('input', function () {
+        state.year = yearInput.value.trim() || DEFAULT_YEAR;
+        saveState();
+        updateHeaderUI();
+      });
+
+      doorSelect.addEventListener('change', loadSelectedDoorIntoForm);
+      editEmojiInput.addEventListener('input', autoSaveCurrentDoorEdits);
+      editCategoryInput.addEventListener('input', autoSaveCurrentDoorEdits);
+      editTextInput.addEventListener('input', autoSaveCurrentDoorEdits);
+      editAnswerInput.addEventListener('input', autoSaveCurrentDoorEdits);
+      editTimerCheckbox.addEventListener('change', autoSaveCurrentDoorEdits);
+
+      document.getElementById('restoreDefaultsBtn').addEventListener('click', function () {
+        pendingConfirmAction = 'restoreDefaults';
+        editorFeedbackText.textContent = 'Vill du återställa alla 24 texter, rubriken och årtalet till originalet?';
+        editorConfirmActions.classList.remove('hidden');
+        editorFeedbackBar.classList.remove('hidden');
+      });
+
+      document.getElementById('editorConfirmYes').addEventListener('click', function () {
+        if (pendingConfirmAction === 'restoreDefaults') {
+          state.title = DEFAULT_TITLE;
+          state.year = DEFAULT_YEAR;
+          state.doors = JSON.parse(JSON.stringify(DEFAULT_DOORS));
+          saveState();
+          titleInput.value = state.title;
+          yearInput.value = state.year;
+          populateDoorSelect();
+          loadSelectedDoorIntoForm();
+          renderCalendarGrid();
+          editorFeedbackText.textContent = '✅ Standardtexterna är återställda!';
+        }
+        pendingConfirmAction = null;
+        editorConfirmActions.classList.add('hidden');
+      });
+
+      document.getElementById('editorConfirmNo').addEventListener('click', function () {
+        pendingConfirmAction = null;
+        editorFeedbackBar.classList.add('hidden');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (editorModal.classList.contains('is-visible')) {
+            closeEditor();
+          } else if (doorModal.classList.contains('is-visible')) {
+            closeDoorModal();
+          }
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 10. INTERACTIVE NISSE DOOR & INITIALIZATION ON WINDOW LOAD
+      // -----------------------------------------------------------------------
+      const nisseDoorBtn = document.getElementById('nisseDoorBtn');
+      const nisseCharacterGroup = document.getElementById('nisseCharacterGroup');
+      if (nisseDoorBtn && nisseCharacterGroup) {
+        nisseDoorBtn.addEventListener('click', function () {
+          const rect = nisseDoorBtn.getBoundingClientRect();
+          spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          playRevealAnswerSound();
+          nisseCharacterGroup.classList.remove('nisse-waving');
+          void nisseCharacterGroup.offsetWidth;
+          nisseCharacterGroup.classList.add('nisse-waving');
+        });
+      }
+
+      window.addEventListener('resize', resizeSnowCanvas);
+
+      window.onload = function () {
+        loadState();
+        createStarfield();
+        resizeSnowCanvas();
+        animateSnow();
+        renderCalendarGrid();
+
+        if (state.musicEnabled) {
+          startBackgroundMusic(false);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
